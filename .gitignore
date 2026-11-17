@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# PyCharm
+.idea/
+
+# Environment files
+*.env
+.env.*
+!.env.example
+
+# Private files
+/private/

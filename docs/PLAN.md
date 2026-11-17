@@ -4,15 +4,19 @@ Final outcome: another person receives the project, creates an empty MySQL datab
 
 Each stage below lists the actions and completion criteria. The assumptions and specific module structure are our design decisions; the required features and deliverables come from the assignment.
 
+Progress: stage 1 is complete. Assumptions A01–A14 are accepted in `docs/assumptions.md`, and `docs/requirements.md` records the requirements, planned implementation, and verification criteria. Implementation stages remain pending.
+
 1. **Document the requirements and assumptions.**
+
+   Status: complete. The project owner accepted all 14 assumptions, and the requirements table has been prepared.
 
    Make a short list of the required customer and administrator features and the rules for pricing, scheduling, and purchases. As development progresses, track where each requirement is implemented and how it is verified.
 
-   Agree on and document the initial assumptions: one cinema with multiple auditoriums; tickets are sold without assigned seats; each purchase is for a single screening; payments are simulated using synthetic data; the selected payment method belongs to the buyer. Clarify the cinema's time zone and whether a screening may start immediately after the previous one ends. For the basic version, the proposal is to allow consecutive screenings without an additional break.
+   The accepted baseline includes one cinema with multiple auditoriums, tickets without assigned seats, purchases for a single screening, simulated payments using synthetic data, and customer-owned payment methods. The cinema time zone is `Europe/Rome`, and consecutive screenings may run without an additional break.
 
-   For payment method management, the proposal is to deactivate records already referenced by purchases instead of deleting them. Describe the behavior for past screenings separately. Do not add options for changing auditorium capacity or the duration of movies that already have scheduled screenings to the user menus in the basic version.
+   Removing a payment method deactivates it and preserves purchase history. Ticket sales close when a screening starts. Changes to auditorium capacity or movie duration are outside the basic CLI scope. The full baseline is recorded in `docs/assumptions.md`.
 
-   Outcome: `docs/assumptions.md` and a requirements table with the columns "requirement", "implementation", and "verification". This stage is complete when the entire team shares the same understanding of the rules.
+   Outcome: accepted `docs/assumptions.md` and `docs/requirements.md`, with requirement identifiers, source references, planned implementation, and verification criteria. This completes the requirements-and-assumptions stage; the preliminary model is still scheduled for stage 3.
 
 2. **Set up a reproducible environment.**
 
@@ -30,7 +34,7 @@ Each stage below lists the actions and completion criteria. The assumptions and 
 
    A movie needs a title, release date, duration, original language, available languages, one or more genres, and a description. An auditorium needs an identifier, capacity, and flags for 3D and enhanced sound. A screening links a movie, auditorium, language, and time, and also stores the number of tickets sold. A purchase links a customer, screening, and payment method, and stores the ticket quantity and total amount.
 
-   For each relationship, specify the number of allowed related records and whether participation is mandatory. For example, a movie has one or more genres, while a new screening may have no purchases. Separately decide whether a customer may have no payment methods before their first purchase.
+   For each relationship, specify the number of allowed related records and whether participation is mandatory. For example, a movie has one or more genres, while a new screening may have no purchases. Reflect accepted assumption A10: a customer may have no payment methods before their first purchase.
 
    Create a working diagram and save its editable source. Keep the model consistent with the schema throughout development. Prepare the final PDF in stage 12.
 
@@ -54,7 +58,7 @@ Each stage below lists the actions and completion criteria. The assumptions and 
 
    Prepare an auditorium with a capacity of 10 and a screening with 9 tickets sold for concurrency testing. Existing purchases must account for the tickets-sold counter. Do not set the counter to 9 without corresponding purchases.
 
-   Use fixed dates and values so that setting up an empty database again produces the same result. If the rules prohibit buying tickets for past screenings, document the reference date for the tests and provide suitable test dates. List test login emails and passwords in the README; the hashes in the data must match these passwords.
+   Use fixed dates and values so that setting up an empty database again produces the same result. Apply A08 and A14: document an explicit reference time for tests, since purchases are rejected once a screening starts. List test login emails and passwords in the README; the hashes in the data must match these passwords.
 
    Outcome: every main scenario can be tested after loading the data. Repeat setup runs use a new, empty database dedicated to the assignment.
 

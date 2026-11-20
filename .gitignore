@@ -12,6 +12,10 @@
 # Private files
 /private/
 
+# Local course guidance
+/AGENTS.md
+/docs/course_reference.md
+
 # Virtual environments
 .venv/
 venv/

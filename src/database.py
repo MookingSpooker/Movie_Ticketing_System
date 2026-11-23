@@ -9,35 +9,44 @@ import mysql.connector
 CONFIG_FILE = Path(__file__).resolve().parent.parent / "config.ini"
 
 
-def get_connection():
-    """Return a connection that the caller must close when finished."""
+def get_connection(config_file=CONFIG_FILE):
+    """Open a connection, the caller controls transactions and closes it"""
     config = ConfigParser(interpolation=None)
+
     try:
-        with CONFIG_FILE.open(encoding="utf-8") as config_file:
-            config.read_file(config_file)
+        with Path(config_file).open(encoding="utf-8") as config_file_handle:
+            config.read_file(config_file_handle)
     except FileNotFoundError:
         raise ValueError(
-            "Copy config.example.ini to config.ini and enter your local credentials."
+            "Create your local configuration from config.example.ini"
         ) from None
     except ConfigError:
         raise ValueError(
-            "Invalid config.ini format. Use config.example.ini as a template."
+            "Invalid configuration format. Use config.example.ini as a template"
         ) from None
 
     if not config.has_section("mysql"):
-        raise ValueError("config.ini must contain a [mysql] section.")
+        raise ValueError("The configuration must contain a [mysql] section")
 
     settings = config["mysql"]
+
     for option in ("host", "port", "database", "user", "password"):
         if not settings.get(option, "").strip():
-            raise ValueError(f"Set '{option}' in the [mysql] section of config.ini.")
+            raise ValueError(
+                f"Set '{option}' in the [mysql] configuration section"
+            )
 
     try:
         port = settings.getint("port")
     except ValueError:
-        raise ValueError("The MySQL port must be an integer from 1 to 65535.") from None
+        raise ValueError(
+            "The MySQL port must be an integer from 1 to 65535"
+        ) from None
+
     if not 1 <= port <= 65535:
-        raise ValueError("The MySQL port must be an integer from 1 to 65535.")
+        raise ValueError(
+            "The MySQL port must be an integer from 1 to 65535"
+        )
 
     return mysql.connector.connect(
         host=settings["host"],
@@ -46,4 +55,8 @@ def get_connection():
         user=settings["user"],
         password=settings["password"],
         connection_timeout=5,
+        autocommit=False,
     )
+
+        
+    

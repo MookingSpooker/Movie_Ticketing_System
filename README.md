@@ -28,16 +28,20 @@ Movie_Ticketing_System/
 |-- src/
 |   |-- main.py             # Entry point; currently a connection check
 |   `-- database.py         # Reads config.ini and opens a MySQL connection
+|-- sql/
+|   `-- schema.sql         # Creates the cinema tables
 |-- tests/
-|   `-- test.sql            # Existing manual SQL connection checks
+|   |-- check_transactions.py # Checks commit and rollback in a test database
+|   `-- test.sql            # Manual SQL connection checks
+|-- docs/
+|   `-- database-connection-checks.md
 |-- config.example.ini     # Safe template; contains no real credentials
 |-- requirements.txt       # Python dependencies
 |-- .gitignore
 `-- README.md
 ```
 
-The ER diagram, schema.sql, data.sql, queries.sql, client and administrator
-features will be added in later issues after the database design is agreed.
+The [ER diagram](docs/er_diagram/README.md) describes the agreed design.
 
 ## 1. Install the prerequisites and clone
 
@@ -111,9 +115,10 @@ GRANT ALL PRIVILEGES ON movie_ticketing.*
 SELECT VERSION();
 ```
 
-The version query should report MySQL 8.4.x. The application user has permissions
-only on the project database. The database is empty for this setup issue; no
-cinema tables or sample data are needed for the connection check.
+The version query should report MySQL 8.4.x. The grant above applies to the
+`movie_ticketing` database. Select that database in your SQL editor and run
+[schema.sql](sql/schema.sql) once against the empty database. The Python smoke
+check needs the `movies` table and works before you load sample data.
 
 ## 4. Configure your connection
 
@@ -135,37 +140,15 @@ port if your MySQL server uses a different one.
 `config.ini`, virtual environments, `.env` files and Python caches are ignored
 by Git.
 
-## 5. Run Python and check the connection
+## 5. Run the database connection checks
 
-Windows (PowerShell):
+Follow the [database connection guide](docs/database-connection-checks.md) to run
+the Python smoke check, verify a controlled connection failure, and test commit
+and rollback in a dedicated database.
 
-```powershell
-.\.venv\Scripts\python.exe src/main.py
-```
-
-macOS / Linux:
-
-```sh
-.venv/bin/python src/main.py
-```
-
-Successful output has this form (the patch version may differ):
-
-```text
-Connected to MySQL 8.4.x
-Database: movie_ticketing
-User: movie_user@127.0.0.1
-Connection check: 1 + 1 = 2
-```
-
-The check runs a read-only query, closes its connection and exits with code 0.
-On a configuration or MySQL error, it prints guidance and exits with code 1.
-The configuration path is based on the source file's location, so launching
-from an editor with a different working directory also works.
-
-For a separate manual SQL check, open `tests/test.sql` in MySQL Workbench using
-the application user's connection. Run it and confirm the version and user are
-correct and the arithmetic result is 2.
+For a separate manual SQL check, run [tests/test.sql](tests/test.sql) in your
+SQL editor with the application user's connection. Confirm the version and user
+are correct and that the arithmetic result is `2`.
 
 ### Common setup problems
 

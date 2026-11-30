@@ -34,7 +34,7 @@ Movie_Ticketing_System/
 |   |-- check_transactions.py # Checks commit and rollback in a test database
 |   `-- test.sql            # Manual SQL connection checks
 |-- docs/
-|   `-- database-connection-checks.md
+|   `-- database_connection_checks.md
 |-- config.example.ini     # Safe template; contains no real credentials
 |-- requirements.txt       # Python dependencies
 |-- .gitignore
@@ -142,7 +142,7 @@ by Git.
 
 ## 5. Run the database connection checks
 
-Follow the [database connection guide](docs/database-connection-checks.md) to run
+Follow the [database connection guide](docs/database_connection_checks.md) to run
 the Python smoke check, verify a controlled connection failure, and test commit
 and rollback in a dedicated database.
 

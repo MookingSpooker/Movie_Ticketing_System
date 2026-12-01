@@ -124,7 +124,7 @@ booking workflow.
 | Error | What to check |
 | --- | --- |
 | `1044` or `1142` | Verify that the MySQL account in the selected config has the required access to that database or table. The grant on `movie_ticketing` does not cover `movie_ticketing_test`. |
-| `1045` | Check the username, password, and host for the MySQL account in the selected config. |
-| `1049` | Confirm the database exists on the configured server and that its name is spelled correctly. |
-| `1146` | Confirm `movies` or `genres` exists in the named database. In the SQL editor, check that the schema script ran against the intended database. |
-| `2003` | For a normal run, check that MySQL is running and that the configured host and port match it. This result is expected for the unavailable-server check. |
+| `1045` | Check the username, password, and host for the MySQL account in the selected config |
+| `1049` | Confirm the database exists on the configured server and that its name is spelled correctly |
+| `1146` | Confirm `movies` or `genres` exists in the named database. In the SQL editor, check that the schema script ran against the intended database |
+| `2003` | For a normal run, check that MySQL is running and that the configured host and port match it. This result is expected for the unavailable-server check |

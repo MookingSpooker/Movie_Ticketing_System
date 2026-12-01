@@ -31,25 +31,16 @@ INSERT INTO theaters (theater_id, capacity, supports_3d, enhanced_sound) VALUES
 (3, 30, FALSE, TRUE),
 (4, 40, TRUE, TRUE);
 
-INSERT INTO users (user_id, name, address, email, password_hash, role) VALUES
-(1, 'Ruder Wu', '1 Test Street', 'r.wu@example.test', 
-'pbkdf2_sha256$600000$ab7a5b034baf714f28ece440bf2c134d$1f695211aecbf001e68d41a4d53463dadd88c6a370315b5c04d714abbc19c176', 'administrator'),
-(2, 'Macro Walliani', '2 Test Street', 'macro.walliani@example.test', 
-'pbkdf2_sha256$600000$fb129617269e495ffd88b2e3e616b50f$aba0e6b9f0f38a63c5f4b98b25342e35c199476bd7d5916de42c6383758c32fb', 'customer'),
-(3, 'Snackacomo Mozzarella', '3 Test Street', 's.mozzarella@example.test',
-'pbkdf2_sha256$600000$d9fed2dd76d400a70221c4dcedaae6b3$5815dbb4af586f9baa20b44de196216bc09bf95c54d96efe5594ad392323f5e5', 'customer'),
-(4, 'Smellvin Myguya', '4 Test Street', 'e.myguya@example.test',
-'pbkdf2_sha256$600000$e25d62ff83150fa16ab14da71b1e8bb1$0b6930667fa073077a649cf008dbf3e656a4041136078168026111597b1cb935', 'customer'),
-(5, 'Bob Smith', '5 Test Street', 'bob.smith@example.test',
-'pbkdf2_sha256$600000$1d96cb7840785c8f3192e7342dfd198b$90059eb45f4db3a12f2803b7263267dcc9be1fe280dcda0b8f3291eaf645989d', 'customer'),
-(6, 'Ian Carter', '6 Test Street', 'ian.carter@example.test',
-'pbkdf2_sha256$600000$d68c67ab9ab5915919036434dccfe526$a338bcde7f6665480017f918e2dd5a6e8f3b4865c74b81c972b8ae7f644086fc', 'customer'),
-(7, 'Dill Doe', '7 Test Street', 'dill.doe@example.test',
-'pbkdf2_sha256$600000$d44b52be9ba5103cec774057f7ab8978$28e68df886117bda7beae08dbe871a685e26a25b6d719e52331370e545d9e3cc', 'customer'),
-(8, 'Alice Wonderland', '8 Test Street', 'alice.wonderland@example.test',
-'pbkdf2_sha256$600000$ec58c6c1735b420570578c34e10bf00d$039dfe9e59496ee80f57314c6c5701c05355772cc086e85bf6365be5af368de0', 'customer'),
-(9, 'John Pork', '9 Test Street', 'john.pork@example.test',
-'pbkdf2_sha256$600000$385befb4fa2657e7a9d87dee8a744fae$53a67125f9ff0f5c2ce9745804c3a4d672d993f9c96c97c6b48c2c593f28234c', 'customer');
+INSERT INTO users (user_id, name, address, email, password, role) VALUES
+(1, 'Ruder Wu', '1 Test Street', 'r.wu@example.test', 'SystemAdminDemo!', 'administrator'),
+(2, 'Macro Walliani', '2 Test Street', 'macro.walliani@example.test', 'SystemCustomerDemo!', 'customer'),
+(3, 'Snackacomo Mozzarella', '3 Test Street', 's.mozzarella@example.test','SystemCustomerDemo!', 'customer'),
+(4, 'Smellvin Myguya', '4 Test Street', 'e.myguya@example.test','SystemCustomerDemo!', 'customer'),
+(5, 'Bob Smith', '5 Test Street', 'bob.smith@example.test','SystemCustomerDemo!', 'customer'),
+(6, 'Ian Carter', '6 Test Street', 'ian.carter@example.test','SystemCustomerDemo!', 'customer'),
+(7, 'Dill Doe', '7 Test Street', 'dill.doe@example.test','SystemCustomerDemo!', 'customer'),
+(8, 'Alice Wonderland', '8 Test Street', 'alice.wonderland@example.test','SystemCustomerDemo!', 'customer'),
+(9, 'John Pork', '9 Test Street', 'john.pork@example.test','SystemCustomerDemo!', 'customer');
 
 -- Many-to-many relationships from the ER model.
 INSERT INTO movie_genres (movie_id, genre_id) VALUES
@@ -72,3 +63,53 @@ INSERT INTO movie_languages (movie_id, language_id, is_original) VALUES
 (7, 3, TRUE), (7, 1, FALSE),
 (8, 1, TRUE), (8, 2, FALSE);
 
+
+-- All screening times are local to Europe
+-- 1-8 cover pricing, 9-12 cover discount boundaries,
+-- 13-14 are empty, and 15 is the last-ticket fixture
+INSERT INTO screenings (screening_id, movie_id, theater_id, language_id, starts_at, tickets_sold) VALUES
+(1, 1, 1, 1, '2027-01-11 10:00:00', 10),
+(2, 2, 1, 2, '2027-01-11 11:40:00', 2),
+(3, 3, 2, 1, '2027-01-11 10:00:00', 3),
+(4, 4, 2, 2, '2027-01-11 12:00:00', 2),
+(5, 7, 3, 3, '2027-01-11 10:00:00', 4),
+(6, 8, 3, 1, '2027-01-11 12:00:00', 2),
+(7, 1, 4, 2, '2027-01-11 10:00:00', 3),
+(8, 2, 4, 1, '2027-01-11 12:00:00', 5),
+(9, 5, 1, 3, '2027-01-11 15:00:00', 1),
+(10, 5, 1, 3, '2027-01-12 15:00:00', 2),
+(11, 6, 1, 4, '2026-02-28 15:00:00', 1),
+(12, 6, 1, 4, '2026-03-01 15:00:00', 2),
+(13, 1, 1, 1, '2027-01-13 10:00:00', 0),
+(14, 1, 1, 3, '2027-01-13 22:19:00', 0),
+(15, 1, 1, 1, '2027-01-15 18:00:00', 9);
+
+-- Method 5 was deactivated after the historical purchase that used it.
+INSERT INTO payment_methods (payment_method_id, user_id, payment_type, card_number, billing_address, is_active) VALUES
+(1, 2, 'credit_card', '0000000000000001', '2 Test Street', TRUE),
+(2, 2, 'debit_card',  '0000000000000002', '2 Test Street', TRUE),
+(3, 3, 'debit_card',  '0000000000000003', '3 Test Street', TRUE),
+(4, 4, 'credit_card', '0000000000000004', '4 Test Street', TRUE),
+(5, 5, 'debit_card',  '0000000000000005', '5 Test Street', FALSE),
+(6, 6, 'credit_card', '0000000000000006', '6 Test Street', TRUE),
+(7, 7, 'debit_card',  '0000000000000007', '7 Test Street', TRUE),
+(8, 8, 'credit_card', '0000000000000008', '8 Test Street', TRUE);
+
+-- The quantities add up to each screening's stored tickets_sold.
+-- All prices are in EUR.
+INSERT INTO purchases (purchase_id, user_id, screening_id, payment_method_id, ticket_quantity, unit_price, total_amount) VALUES
+(1, 2, 1, 1, 6, 15.00, 90.00),
+(2, 2, 1, 2, 4, 15.00, 60.00),
+(3, 3, 2, 3, 2, 12.00, 24.00),
+(4, 4, 3, 4, 3, 20.00, 60.00),
+(5, 2, 4, 2, 2, 16.00, 32.00),
+(6, 3, 5, 3, 4, 18.00, 72.00),
+(7, 6, 6, 6, 2, 14.40, 28.80),
+(8, 7, 7, 7, 3, 23.00, 69.00),
+(9, 4, 8, 4, 5, 18.40, 92.00),
+(10, 6, 9, 6, 1, 15.00, 15.00),
+(11, 7, 10, 7, 2, 12.00, 24.00),
+(12, 5, 11, 5, 1, 15.00, 15.00),
+(13, 7, 12, 7, 2, 12.00, 24.00),
+(14, 4, 15, 4, 4, 15.00, 60.00),
+(15, 6, 15, 6, 5, 15.00, 75.00);

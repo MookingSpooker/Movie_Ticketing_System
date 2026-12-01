@@ -27,6 +27,6 @@ Primary keys are shown in bold. The table also lists the planned attributes for 
 | `Screening` | **`screening_id`** | `starts_at`, `tickets_sold` |
 | `Language` | **`language_id`** | `name` |
 | `Genre` | **`genre_id`** | `name` |
-| `User` | **`user_id`** | `name`, `address`, `email` (unique), `password_hash`, `role` |
+| `User` | **`user_id`** | `name`, `address`, `email` (unique), `password`, `role` |
 | `PaymentMethod` | **`payment_method_id`** | `payment_type`, `card_number` (test data), `billing_address`, `is_active` |
 | `Purchase` | **`purchase_id`** | `ticket_quantity`, `unit_price`, `total_amount` |

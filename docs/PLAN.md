@@ -30,7 +30,7 @@ Progress: stage 1 is complete. Assumptions A01–A14 are accepted in `docs/assum
 
    Describe the entities, their fields, and their relationships. Initial proposal: `users`, `payment_methods`, `movies`, `theaters`, `screenings`, `purchases`, `languages`, `genres`, `movie_languages`, `movie_genres`.
 
-   Store each customer's name, address, unique email, and password hash; store the role in the database. Login credentials are required for administrators. A payment method needs an owner, type, test card number, and billing address where applicable.
+   Store each customer's name, address, unique email, and password. Store the role in the database. Login credentials are required for administrators. A payment method needs an owner, type, test card number, and billing address where applicable.
 
    A movie needs a title, release date, duration, original language, available languages, one or more genres, and a description. An auditorium needs an identifier, capacity, and flags for 3D and enhanced sound. A screening links a movie, auditorium, language, and time, and also stores the number of tickets sold. A purchase links a customer, screening, and payment method, and stores the ticket quantity and total amount.
 
@@ -58,7 +58,7 @@ Progress: stage 1 is complete. Assumptions A01–A14 are accepted in `docs/assum
 
    Prepare an auditorium with a capacity of 10 and a screening with 9 tickets sold for concurrency testing. Existing purchases must account for the tickets-sold counter. Do not set the counter to 9 without corresponding purchases.
 
-   Use fixed dates and values so that setting up an empty database again produces the same result. Apply A08 and A14: document an explicit reference time for tests, since purchases are rejected once a screening starts. List test login emails and passwords in the README; the hashes in the data must match these passwords.
+   Use fixed dates and values so that setting up an empty database again produces the same result. Apply A08 and A14: document an explicit reference time for tests, since purchases are rejected once a screening starts. List demo login emails in the README and point readers to their synthetic passwords in `data.sql`.
 
    Outcome: every main scenario can be tested after loading the data. Repeat setup runs use a new, empty database dedicated to the assignment.
 
@@ -76,7 +76,7 @@ Progress: stage 1 is complete. Assumptions A01–A14 are accepted in `docs/assum
 
    Organize the code by purpose: `main.py` starts the CLI, `database.py` manages connections, and `client.py` and `admin.py` display menus. Move shared workflows and SQL into small separate modules as needed. Do not duplicate the same business operation across different menus.
 
-   Implement login using email and password. The application retrieves the user and role from MySQL, verifies the password hash, and opens the appropriate menu. Users do not choose their own role. Administrator operations must check permissions when invoked.
+   Implement login using email and password. The application looks up the user by email, checks the entered password against the stored password, and opens the menu for the role retrieved from MySQL. Users do not choose their own role. Administrator operations must check permissions when invoked.
 
    Pass user input to SQL through driver parameters. Provide clear messages for invalid input, incorrect credentials, and connection errors, and ensure resources are closed properly.
 

@@ -20,7 +20,7 @@ The assignment already specifies MySQL and Python, database-stored user roles, u
 
    Customer and administrator accounts are created when the test data is loaded. Self-registration, password recovery, and role changes through the CLI are outside the basic scope. An account has exactly one role: customer or administrator. A person who needs both roles uses separate test accounts with different emails.
 
-   Consequence: the CLI implements login and the required role-specific operations. Passwords are stored as hashes, and test credentials are documented for the demonstration.
+   Consequence: the CLI implements login and the required role-specific operations. The seed data stores synthetic passwords in `users.password`, and the README shows where to find the test credentials.
 
 4. **A04 — The catalog is prepared before using the application.**
 

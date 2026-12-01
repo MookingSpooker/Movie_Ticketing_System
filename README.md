@@ -34,7 +34,9 @@ Movie_Ticketing_System/
 |   |-- check_transactions.py # Checks commit and rollback in a test database
 |   `-- test.sql            # Manual SQL connection checks
 |-- docs/
+|   |-- demo_data.md       # Demo data design and verification
 |   `-- database_connection_checks.md
+|-- data.sql               # Synthetic catalog, accounts, and bookings
 |-- config.example.ini     # Safe template; contains no real credentials
 |-- requirements.txt       # Python dependencies
 |-- .gitignore
@@ -116,9 +118,46 @@ SELECT VERSION();
 ```
 
 The version query should report MySQL 8.4.x. The grant above applies to the
-`movie_ticketing` database. Select that database in your SQL editor and run
-[schema.sql](sql/schema.sql) once against the empty database. The Python smoke
-check needs the `movies` table and works before you load sample data.
+`movie_ticketing` database. Use the steps below to create its tables and
+populate them before running the demo.
+
+### Load and reset the demo data
+
+1. In MySQL Workbench, make the empty `movie_ticketing` database your default
+   schema. Run all of [sql/schema.sql](sql/schema.sql), then run all of the
+   root-level [data.sql](data.sql) in the same schema.
+2. Verify the fresh load using the [demo data checks](docs/demo_data.md#verify-the-load).
+   Expect 8 movies, 4 theaters, 8 customers, 1 administrator, 15 screenings,
+   8 payment methods, and 15 purchases.
+3. To reset, create another empty local database or recreate the disposable
+   demo database, then run both scripts in the same order. If you choose a
+   different database name, make sure your MySQL user has access and update
+   `database` in your local `config.ini` before running the Python application.
+
+#### Demo accounts
+
+| Role | Example login email | Where to find the demo password |
+| --- | --- | --- |
+| Administrator | `r.wu@example.test` | User `1` in [data.sql](data.sql) |
+| Customer | `macro.walliani@example.test` | User `2` in [data.sql](data.sql) |
+| Customer | `s.mozzarella@example.test` | User `3` in [data.sql](data.sql) |
+
+These are application accounts for the demo. Use the MySQL username and
+password from section 4 to connect to the server.
+
+#### Reset the last-ticket fixture
+
+Use a separate disposable database such as `movie_ticketing_race`. Before
+each run, start with an empty copy of that database and load `sql/schema.sql`
+followed by `data.sql`. Point both test connections at the same database.
+Reloading both scripts restores the screening counter and the purchases that
+account for it.
+
+Before a run, confirm that screening `15` has a capacity of 10, two purchases
+totaling 9 tickets, and 1 seat remaining. Use **January 10, 2027 at 12:00 in
+`Europe/Rome`** as the test's reference time. Screening `15` starts on
+January 15, 2027 at 18:00. The [scenario guide](docs/demo_data.md#scenario-ids)
+lists the other screenings and their expected results.
 
 ## 4. Configure your connection
 

@@ -36,7 +36,7 @@ CREATE TABLE users (
     name VARCHAR(150),
     address VARCHAR(255),
     email VARCHAR(254) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL,
+    password VARCHAR(255) NOT NULL,
     role ENUM('customer', 'administrator') NOT NULL,
     CONSTRAINT chk_users_customer_details
         CHECK (role <> 'customer' OR (name IS NOT NULL AND address IS NOT NULL))

@@ -15,8 +15,10 @@ example is Q1 in the team's Step 4 query mapping.
   [queries.sql](../sql/queries.sql)
 - **The Python search** prompts for the five optional filters, validates them,
   binds their values to SQL, and formats the results with the shared ticket
-  price. The standalone command runs the same `run_screening_search()` flow
-  that the authenticated customer menu can call when it is wired up.
+  price. To search from the app, run `src/main.py`, sign in as a customer,
+  and choose **1. Search movie screenings**. The results appear above the next
+  client menu. You can also run the search as a standalone command using the
+  [instructions below](#run-and-verify).
   [screening_search.py](../src/screening_search.py)
 
 ## How the query works

@@ -21,3 +21,16 @@ WHERE m.title LIKE '%Revengers%' ESCAPE '!'
     AND HOUR(s.starts_at) = 12
     AND MINUTE(s.starts_at) = 0
 ORDER BY s.starts_at, s.screening_id;
+
+
+-- Query 2, Purchase history for demo customer 2
+-- Expected on a fresh seed: purchases 5, 2, and 1 in that order
+
+SELECT p.purchase_id, m.title, s.theater_id, s.starts_at,
+        l.name AS screening_language, p.ticket_quantity, p.total_amount
+FROM purchases AS p
+JOIN screenings AS s ON s.screening_id = p.screening_id
+JOIN movies AS m ON m.movie_id = s.movie_id
+JOIN languages AS l ON l.language_id = s.language_id
+WHERE p.user_id = 2
+ORDER BY s.starts_at DESC, p.purchase_id DESC;

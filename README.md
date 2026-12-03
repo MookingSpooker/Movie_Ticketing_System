@@ -1,8 +1,9 @@
 # Movie Ticketing System
 
 Cinema database project for a group of 3-5 students, using Python and MySQL.
-The application will provide a command-line interface. The current starting
-point checks that Python can connect to each member's own local database.
+The command-line application checks the local database connection, asks you to
+sign in, and opens the customer or administrator menu based on your account's
+role in MySQL.
 
 ## Project versions
 
@@ -26,8 +27,12 @@ regardless of editor; it does not install MySQL Server. VS Code is optional.
 ```text
 Movie_Ticketing_System/
 |-- src/
-|   |-- main.py             # Entry point; currently a connection check
-|   `-- database.py         # Reads config.ini and opens a MySQL connection
+|   |-- main.py             # Starts the application and opens the role menu
+|   |-- check_connection.py # Standalone MySQL connection check
+|   |-- database.py         # Reads config.ini and opens a MySQL connection
+|   |-- login.py            # Verifies demo account credentials
+|   |-- client.py           # Customer menu
+|   `-- admin.py            # Administrator menu
 |-- sql/
 |   `-- schema.sql         # Creates the cinema tables
 |-- tests/
@@ -179,11 +184,33 @@ port if your MySQL server uses a different one.
 `config.ini`, virtual environments, `.env` files and Python caches are ignored
 by Git.
 
-## 5. Run the database connection checks
+## 5. Start the application
 
-Follow the [database connection guide](docs/database_connection_checks.md) to run
-the Python smoke check, verify a controlled connection failure, and test commit
-and rollback in a dedicated database.
+From the repository root, start the application after configuring the connection
+and loading the demo data. On Windows (PowerShell), run:
+
+```powershell
+.\.venv\Scripts\python.exe -B src/main.py
+```
+
+On macOS or Linux, run:
+
+```sh
+.venv/bin/python -B src/main.py
+```
+
+After the connection check passes, sign in with one of the
+[demo accounts](#demo-accounts). The application opens the menu for the account's
+role. Some menu actions are still under development. To use a different local
+configuration file, pass `--config` followed by its path.
+
+## 6. Run the database connection checks
+
+For a standalone check without signing in, run `src/check_connection.py` with
+your virtual environment's Python. The
+[database connection guide](docs/database_connection_checks.md) shows the exact
+commands, including how to verify a controlled connection failure and test
+commit and rollback in a dedicated database.
 
 For a separate manual SQL check, run [tests/test.sql](tests/test.sql) in your
 SQL editor with the application user's connection. Confirm the version and user

@@ -2,6 +2,7 @@
 
 from payment_methods import manage_payment_methods
 from purchase_history import view_previous_purchases
+from screening_search import run_screening_search
 
 
 CLIENT_MENU = """
@@ -25,7 +26,7 @@ def client_menu(connection, user):
         choice = input("Choice: ").strip()
 
         if choice == "1":
-            not_available()
+            run_screening_search(connection=connection)
         elif choice == "2":
             not_available()
         elif choice == "3":

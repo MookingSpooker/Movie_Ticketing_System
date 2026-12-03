@@ -8,6 +8,7 @@ import mysql.connector
 
 from database import CONFIG_FILE, get_connection
 from pricing import ticket_price
+from contextlib import nullcontext
 
 
 SCREENING_SELECT = """
@@ -113,7 +114,7 @@ def format_screening(row):
         f"3D {has_3d} | Enhanced sound {has_enhanced_sound}"
     )
 
-def run_screening_search(config_path=CONFIG_FILE):
+def run_screening_search(config_path=CONFIG_FILE, *, connection=None):
     print("Press Enter to skip any filter. Times are local to the cinema (Europe)")
     try:
         title = input("Movie title: ").strip()
@@ -129,16 +130,23 @@ def run_screening_search(config_path=CONFIG_FILE):
         return 0
 
     try:
-        with get_connection(config_path) as connection:
-            rows = find_screening(
-                connection,
-                title=title,
-                genre=genre,
-                language=language,
-                screening_date=screening_date,
-                screening_time=screening_time,
-            )
-            connection.rollback()
+        if connection is None:
+            connection_context = get_connection(config_path)
+        else:
+            connection_context = nullcontext(connection)
+
+        with connection_context as search_connection:
+            try:
+                rows = find_screening(
+                    search_connection,
+                    title=title,
+                    genre=genre,
+                    language=language,
+                    screening_date=screening_date,
+                    screening_time=screening_time,
+                )
+            finally:
+                search_connection.rollback()  
     except (OSError, ValueError) as error:
         print(f"Unable to run search. {error}", file=sys.stderr)
         return 1

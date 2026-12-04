@@ -1,5 +1,10 @@
 """Client menu and client actions"""
 
+from payment_methods import manage_payment_methods
+from purchase_history import view_previous_purchases
+from screening_search import run_screening_search
+
+
 CLIENT_MENU = """
 Client menu
 1. Search movie screenings
@@ -15,18 +20,19 @@ def not_available():
 
 def client_menu(connection, user):
     """Show the client menu until the client chooses Exit"""
+    customer_id = user["user_id"]
     while True:
         print(CLIENT_MENU)
         choice = input("Choice: ").strip()
 
         if choice == "1":
-            not_available()
+            run_screening_search(connection=connection)
         elif choice == "2":
             not_available()
         elif choice == "3":
-            not_available()
+            view_previous_purchases(connection, customer_id)
         elif choice == "4":
-            not_available()
+            manage_payment_methods(connection, customer_id)
         elif choice == "5":
             print("Goodbye")
             return

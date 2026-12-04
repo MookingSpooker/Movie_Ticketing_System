@@ -11,6 +11,9 @@ Autocommit is disabled. The caller decides when to start, commit, or roll back
 each transaction and closes the cursor and connection after use. The smoke check
 passes a movie title separately from the SQL using a `%s` placeholder.
 
+Run `src/check_connection.py` for the standalone smoke check. For the interactive
+login and role menus, follow [Start the application](../README.md#5-start-the-application).
+
 ## Prerequisites
 
 - Complete the MySQL, virtual environment, and local `config.ini` setup in the
@@ -27,18 +30,18 @@ passes a movie title separately from the SQL using a `%s` placeholder.
 Run the Python smoke check on Windows (PowerShell).
 
 ```powershell
-.\.venv\Scripts\python.exe -B src/main.py --title "Schindler's List"
+.\.venv\Scripts\python.exe -B src/check_connection.py --title "Schindler's List"
 $LASTEXITCODE
 ```
 
 On macOS or Linux, use the virtual environment's Unix executable.
 
 ```sh
-.venv/bin/python -B src/main.py --title "Schindler's List"
+.venv/bin/python -B src/check_connection.py --title "Schindler's List"
 echo $?
 ```
 
-[`main.py`](../src/main.py) prints the server version, database, MySQL account,
+[`check_connection.py`](../src/check_connection.py) prints the server version, database, MySQL account,
 movie count, and the number of matching titles. A count of `0` is valid before
 sample data is loaded. The apostrophe in the example title exercises parameter
 binding. Expect exit code `0`.
@@ -60,12 +63,12 @@ password = unused
 Run the smoke check with that configuration.
 
 ```powershell
-.\.venv\Scripts\python.exe -B src/main.py --config private/unavailable.ini
+.\.venv\Scripts\python.exe -B src/check_connection.py --config private/unavailable.ini
 $LASTEXITCODE
 ```
 
 ```sh
-.venv/bin/python -B src/main.py --config private/unavailable.ini
+.venv/bin/python -B src/check_connection.py --config private/unavailable.ini
 echo $?
 ```
 

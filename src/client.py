@@ -3,6 +3,7 @@
 from payment_methods import manage_payment_methods
 from purchase_history import view_previous_purchases
 from screening_search import run_screening_search
+from booking import handle_buy_tickets
 
 
 CLIENT_MENU = """
@@ -28,7 +29,7 @@ def client_menu(connection, user):
         if choice == "1":
             run_screening_search(connection=connection)
         elif choice == "2":
-            not_available()
+            handle_buy_tickets(connection, user)
         elif choice == "3":
             view_previous_purchases(connection, customer_id)
         elif choice == "4":

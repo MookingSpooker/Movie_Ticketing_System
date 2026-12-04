@@ -7,7 +7,7 @@ import sys
 import mysql.connector
 
 from admin import admin_menu
-from check_connection import check_connection, print_database_error
+from check_connection import check_database, print_database_error
 from client import client_menu
 from database import CONFIG_FILE, get_connection
 from login import login
@@ -18,11 +18,15 @@ def main():
     parser.add_argument("--config", type=Path, default=CONFIG_FILE)
     args = parser.parse_args()
 
-    if not check_connection(args.config):
-        return 1
-
     try:
-        with get_connection(args.config) as connection:
+        try:
+            connection = get_connection(args.config)
+        except (OSError, ValueError) as error:
+            print(f"configuration error: {error}", file=sys.stderr)
+            return 1
+
+        with connection:
+            check_database(connection)
             user = login(connection)
 
             if user is None:
@@ -45,4 +49,3 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
-    

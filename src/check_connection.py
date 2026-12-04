@@ -27,37 +27,25 @@ def print_database_error(error):
     print(f"Database error ({error.errno}). {hint}", file=sys.stderr)
 
 
-def check_connection(config_file=CONFIG_FILE, title=None):
-    """Connect, read the agreed schema, and return True if everything works"""
-    try:
-        with get_connection(config_file) as connection:
-            with connection.cursor() as cursor:
-                cursor.execute(
-                    "SELECT VERSION(), DATABASE(), CURRENT_USER()"
-                )
-                version, database, user = cursor.fetchone()
+def check_database(connection, title=None):
+    """Read the agreed schema and print diagnostics using an open connection."""
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT VERSION(), DATABASE(), CURRENT_USER()")
+        version, database, user = cursor.fetchone()
 
-                cursor.execute("SELECT COUNT(*) FROM movies")
-                movie_count = cursor.fetchone()[0]
+        cursor.execute("SELECT COUNT(*) FROM movies")
+        movie_count = cursor.fetchone()[0]
 
-                matches = []
+        matches = []
+        if title is not None:
+            cursor.execute(
+                "SELECT movie_id, title FROM movies "
+                "WHERE title = %s ORDER BY movie_id",
+                (title,),
+            )
+            matches = cursor.fetchall()
 
-                if title is not None:
-                    cursor.execute(
-                        "SELECT movie_id, title FROM movies "
-                        "WHERE title = %s ORDER BY movie_id",
-                        (title,),
-                    )
-                    matches = cursor.fetchall()
-
-            connection.rollback()
-    except (OSError, ValueError) as error:
-        print(f"configuration error: {error}", file=sys.stderr)
-        return False
-
-    except mysql.connector.Error as error:
-        print_database_error(error)
-        return False
+    connection.rollback()
 
     print(f"Connected to MySQL {version}")
     print(f"Database: {database}")
@@ -69,6 +57,19 @@ def check_connection(config_file=CONFIG_FILE, title=None):
 
         for movie_id, match in matches:
             print(f"    {movie_id}: {match}")
+
+
+def check_connection(config_file=CONFIG_FILE, title=None):
+    """Open a connection for the standalone database check."""
+    try:
+        with get_connection(config_file) as connection:
+            check_database(connection, title)
+    except (OSError, ValueError) as error:
+        print(f"configuration error: {error}", file=sys.stderr)
+        return False
+    except mysql.connector.Error as error:
+        print_database_error(error)
+        return False
 
     return True
 

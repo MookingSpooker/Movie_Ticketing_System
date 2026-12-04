@@ -1,5 +1,11 @@
 """Administrator menu and administrator actions"""
 
+from screening_management import (
+    add_screening_prompt,
+    view_capacity_prompt,
+    view_schedule_prompt,
+)
+
 ADMIN_MENU = """
 Administrator menu
 1. Add a movie screening
@@ -26,21 +32,21 @@ def add_screening(connection, user):
     if not is_admin(user):
         return
 
-    not_available()
+    add_screening_prompt(connection)
 
 
 def view_schedule(connection, user):
     if not is_admin(user):
         return
 
-    not_available()
+    view_schedule_prompt(connection)
 
 
 def view_capacity(connection, user):
     if not is_admin(user):
         return
 
-    not_available()
+    view_capacity_prompt(connection)
 
 
 def view_analytics(connection, user):

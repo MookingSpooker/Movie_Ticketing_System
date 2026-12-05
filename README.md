@@ -9,18 +9,16 @@ role in MySQL.
 
 | Component | Version |
 | --- | --- |
-| Python | 3.12.x |
-| MySQL Community Server | 8.4.x LTS |
-| mysql-connector-python | 26.10.0 (pinned in requirements.txt) |
+| Python | 3.12.x (verified on 3.12.4) |
+| MySQL Community Server | 8.0.46 |
+| mysql-connector-python | 26.10.0 |
+| tzdata | 2026.6 |
 
-Use the latest patch release within the listed Python and MySQL series.
-Confirm that every group member can use this baseline before closing the setup
-issue. Agree as a group before changing these versions.
+These versions were verified on Windows. The local MySQL service is `MySQL80`
+and listens on port `3306` in that setup.
 
-MySQL 8.4 is a [long-term support release](https://dev.mysql.com/doc/refman/8.4/en/mysql-releases.html).
-The [connector compatibility guide](https://dev.mysql.com/doc/connector-python/en/connector-python-versions.html)
-covers Python 3.12 and MySQL 8.4. The connector is required by our Python code
-regardless of editor; it does not install MySQL Server. VS Code is optional.
+Install MySQL Server separately. The pinned Python connector and time zone data
+for `Europe/Rome` are installed from [requirements.txt](requirements.txt).
 
 ## Repository layout
 
@@ -52,12 +50,11 @@ The [ER diagram](docs/er_diagram/README.md) describes the agreed design.
 
 ## 1. Install the prerequisites and clone
 
-Install [Git](https://git-scm.com/downloads),
-[Python 3.12](https://www.python.org/downloads/) and
-[MySQL Community Server 8.4 LTS](https://dev.mysql.com/downloads/mysql/).
-Choose the specified versions on the download pages. Start your local MySQL
-server and remember the administrator password you set during installation.
-MySQL Workbench is an optional SQL editor; you still need MySQL Server running.
+Install [Git](https://git-scm.com/downloads) and
+[Python 3.12](https://www.python.org/downloads/). Select version `8.0.46` and
+your operating system in the [MySQL Community Server archive](https://downloads.mysql.com/archives/community/).
+Start your local MySQL server and remember the administrator password you set
+during installation. MySQL Workbench is an optional SQL editor.
 
 ```sh
 git clone https://github.com/MookingSpooker/Movie_Ticketing_System.git
@@ -122,9 +119,9 @@ GRANT ALL PRIVILEGES ON movie_ticketing.*
 SELECT VERSION();
 ```
 
-The version query should report MySQL 8.4.x. The grant above applies to the
-`movie_ticketing` database. Use the steps below to create its tables and
-populate them before running the demo.
+On the verified setup, `SELECT VERSION()` returns `8.0.46`. The grant above
+applies to the `movie_ticketing` database. Use the steps below to create its
+tables and populate them before running the demo.
 
 ### Load and reset the demo data
 

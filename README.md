@@ -102,3 +102,12 @@ Use the transaction guide to run the booking rollback and last-ticket demonstrat
 - [Final ER diagram (PDF)](ER_diagram.pdf) and [model notes](docs/er_diagram/README.md)
 - [SQL files](sql/README.md)
 - [Python entry point and module map](src/README.md)
+
+## Team contributions
+
+| Member | Contributions |
+| --- | --- |
+| Elvin | Synthetic demo data, repository structure and development environment, README and documentation, ER diagram, and the CLI (`main.py` and the client and admin menus, built on Giacomo's and Ryder's functions). |
+| Giacomo | Login with role-based access, admin screening management, and ticket pricing with its checks. |
+| Ryder | Client screening search, payment methods and purchase history, ticket booking, the transaction check, and queries 1–2. |
+| Marco | `schema.sql`, `database.py` and the connection check, admin analytics, the last-ticket concurrency check, and queries 3–5. |

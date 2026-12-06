@@ -1,5 +1,6 @@
 """Administrator menu and administrator actions"""
 
+from analytics import view_movie_revenue
 from screening_management import (
     add_screening_prompt,
     view_capacity_prompt,
@@ -22,10 +23,6 @@ def is_admin(user):
 
     print("Only administrators can use this option")
     return False
-
-
-def not_available():
-    print("This option is not available yet")
 
 
 def add_screening(connection, user):
@@ -53,7 +50,7 @@ def view_analytics(connection, user):
     if not is_admin(user):
         return
 
-    not_available()
+    view_movie_revenue(connection)
 
 
 def admin_menu(connection, user):

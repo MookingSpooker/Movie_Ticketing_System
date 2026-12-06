@@ -1,0 +1,452 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="movie-ticketing-schema" name="ER diagram">
+    <mxGraphModel background="#FFFFFF" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" page="1" pageScale="1" pageWidth="1191" pageHeight="842">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Movie Ticketing System" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=29;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="48" y="30" width="800" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Entity-relationship diagram  /  MySQL logical schema" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=14;fontColor=#3B536B;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="49" y="70" width="800" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="title-rule" value="" style="strokeColor=none;fillColor=#A5BACB;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="48" y="103" width="1094" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality-1-1" value="1" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="265" y="166" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality-1-0..*" value="0..*" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="300" y="166" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="relation-1" parent="1" edge="1" source="genres" target="movie_genres" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=none;strokeColor=#617C96;strokeWidth=1.15;exitX=1.00000;exitY=0.38710;entryX=0.00000;entryY=0.38710;exitPerimeter=0;entryPerimeter=0;" value="" tooltip="movie_genres (genre_id) references genres (genre_id)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality-2-1" value="1" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="265" y="323" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality-2-0..*" value="0..*" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="300" y="204" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="relation-2" parent="1" edge="1" source="movies" target="movie_genres" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=none;strokeColor=#617C96;strokeWidth=1.15;exitX=1.00000;exitY=0.27333;entryX=0.00000;entryY=0.79570;exitPerimeter=0;entryPerimeter=0;" value="" tooltip="movie_genres (movie_id) references movies (movie_id)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="287" y="343" />
+              <mxPoint x="287" y="224" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cardinality-3-1" value="1" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="265" y="386" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality-3-0..*" value="0..*" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="300" y="386" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="relation-3" parent="1" edge="1" source="movies" target="movie_languages" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=none;strokeColor=#617C96;strokeWidth=1.15;exitX=1.00000;exitY=0.69333;entryX=0.00000;entryY=0.34821;exitPerimeter=0;entryPerimeter=0;" value="" tooltip="movie_languages (movie_id) references movies (movie_id)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality-4-1" value="1" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="265" y="549" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality-4-0..*" value="0..*" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="300" y="430" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="relation-4" parent="1" edge="1" source="languages" target="movie_languages" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=none;strokeColor=#617C96;strokeWidth=1.15;exitX=1.00000;exitY=0.39785;entryX=0.00000;entryY=0.74107;exitPerimeter=0;entryPerimeter=0;" value="" tooltip="movie_languages (language_id) references languages (language_id)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="287" y="569" />
+              <mxPoint x="287" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cardinality-5-1" value="1" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="552" y="400" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality-5-0..*" value="0..*" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="603" y="400" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="relation-5" parent="1" edge="1" source="movie_languages" target="screenings" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=none;strokeColor=#617C96;strokeWidth=1.15;exitX=1.00000;exitY=0.47321;entryX=0.00000;entryY=0.37278;exitPerimeter=0;entryPerimeter=0;" value="" tooltip="screenings (movie_id, language_id) references movie_languages (movie_id, language_id)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality-6-1" value="1" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="754" y="547" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality-6-0..*" value="0..*" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="754" y="529" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="relation-6" parent="1" edge="1" source="theaters" target="screenings" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=none;strokeColor=#617C96;strokeWidth=1.15;exitX=0.50000;exitY=0.00000;entryX=0.50000;entryY=1.00000;exitPerimeter=0;entryPerimeter=0;" value="" tooltip="screenings (theater_id) references theaters (theater_id)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality-7-1" value="1" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="863" y="186" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality-7-0..*" value="0..*" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="902" y="186" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="relation-7" parent="1" edge="1" source="users" target="payment_methods" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=none;strokeColor=#617C96;strokeWidth=1.15;exitX=1.00000;exitY=0.47929;entryX=0.00000;entryY=0.47929;exitPerimeter=0;entryPerimeter=0;" value="" tooltip="payment_methods (user_id) references users (user_id)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality-8-1" value="1" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="833" y="298" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality-8-0..*" value="0..*" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="996" y="338" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="relation-8" parent="1" edge="1" source="users" target="purchases" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=none;strokeColor=#617C96;strokeWidth=1.15;exitX=0.85268;exitY=1.00000;entryX=0.27103;entryY=0.00000;exitPerimeter=0;entryPerimeter=0;" value="" tooltip="purchases (user_id) references users (user_id)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="823" y="333" />
+              <mxPoint x="986" y="333" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cardinality-9-1" value="1" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="1103" y="298" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality-9-0..*" value="0..*" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="1103" y="338" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="relation-9" parent="1" edge="1" source="payment_methods" target="purchases" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=none;strokeColor=#617C96;strokeWidth=1.15;exitX=0.77103;exitY=1.00000;entryX=0.77103;entryY=0.00000;exitPerimeter=0;entryPerimeter=0;" value="" tooltip="purchases (user_id, payment_method_id) references payment_methods (user_id, payment_method_id)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality-10-1" value="1" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="863" y="415" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality-10-0..*" value="0..*" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=10;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="902" y="415" width="34" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="relation-10" parent="1" edge="1" source="screenings" target="purchases" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=none;strokeColor=#617C96;strokeWidth=1.15;exitX=1.00000;exitY=0.46154;entryX=0.00000;entryY=0.41489;exitPerimeter=0;entryPerimeter=0;" value="" tooltip="purchases (screening_id) references screenings (screening_id)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="genres" value="" style="fillColor=#FFFFFF;strokeColor=#A5BACB;resizable=0;" vertex="1" parent="1">
+          <mxGeometry x="48" y="150" width="210" height="93" as="geometry" />
+        </mxCell>
+        <mxCell id="genres-header" value="genres" style="fillColor=#163751;strokeColor=none;align=left;spacingLeft=12;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#FFFFFF;connectable=0;" vertex="1" parent="genres">
+          <mxGeometry x="0" y="0" width="210" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="genres-stripe-0" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="genres">
+          <mxGeometry x="1" y="42" width="208" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="genres-genre_id" value="genre_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="genres">
+          <mxGeometry x="13" y="42" width="134" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="genres-genre_id-key" value="PK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="genres">
+          <mxGeometry x="144" y="42" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="genres-name" value="name" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="genres">
+          <mxGeometry x="13" y="61" width="134" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="movies" value="" style="fillColor=#FFFFFF;strokeColor=#A5BACB;resizable=0;" vertex="1" parent="1">
+          <mxGeometry x="48" y="302" width="210" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="movies-header" value="movies" style="fillColor=#163751;strokeColor=none;align=left;spacingLeft=12;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#FFFFFF;connectable=0;" vertex="1" parent="movies">
+          <mxGeometry x="0" y="0" width="210" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="movies-stripe-0" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="movies">
+          <mxGeometry x="1" y="42" width="208" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="movies-movie_id" value="movie_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="movies">
+          <mxGeometry x="13" y="42" width="134" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="movies-movie_id-key" value="PK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="movies">
+          <mxGeometry x="144" y="42" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="movies-title" value="title" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="movies">
+          <mxGeometry x="13" y="61" width="134" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="movies-stripe-2" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="movies">
+          <mxGeometry x="1" y="80" width="208" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="movies-release_date" value="release_date" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="movies">
+          <mxGeometry x="13" y="80" width="134" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="movies-duration_min" value="duration_min" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="movies">
+          <mxGeometry x="13" y="99" width="134" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="movies-stripe-4" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="movies">
+          <mxGeometry x="1" y="118" width="208" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="movies-description" value="description" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="movies">
+          <mxGeometry x="13" y="118" width="134" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="languages" value="" style="fillColor=#FFFFFF;strokeColor=#A5BACB;resizable=0;" vertex="1" parent="1">
+          <mxGeometry x="48" y="532" width="210" height="93" as="geometry" />
+        </mxCell>
+        <mxCell id="languages-header" value="languages" style="fillColor=#163751;strokeColor=none;align=left;spacingLeft=12;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#FFFFFF;connectable=0;" vertex="1" parent="languages">
+          <mxGeometry x="0" y="0" width="210" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="languages-stripe-0" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="languages">
+          <mxGeometry x="1" y="42" width="208" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="languages-language_id" value="language_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="languages">
+          <mxGeometry x="13" y="42" width="134" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="languages-language_id-key" value="PK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="languages">
+          <mxGeometry x="144" y="42" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="languages-name" value="name" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="languages">
+          <mxGeometry x="13" y="61" width="134" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="movie_genres" value="" style="fillColor=#FFFFFF;strokeColor=#A5BACB;resizable=0;" vertex="1" parent="1">
+          <mxGeometry x="326" y="150" width="218" height="93" as="geometry" />
+        </mxCell>
+        <mxCell id="movie_genres-header" value="movie_genres" style="fillColor=#163751;strokeColor=none;align=left;spacingLeft=12;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#FFFFFF;connectable=0;" vertex="1" parent="movie_genres">
+          <mxGeometry x="0" y="0" width="218" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="movie_genres-stripe-0" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="movie_genres">
+          <mxGeometry x="1" y="42" width="216" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="movie_genres-movie_id" value="movie_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="movie_genres">
+          <mxGeometry x="13" y="42" width="142" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="movie_genres-movie_id-key" value="PK/FK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="movie_genres">
+          <mxGeometry x="152" y="42" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="movie_genres-genre_id" value="genre_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="movie_genres">
+          <mxGeometry x="13" y="61" width="142" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="movie_genres-genre_id-key" value="PK/FK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="movie_genres">
+          <mxGeometry x="152" y="61" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="movie_languages" value="" style="fillColor=#FFFFFF;strokeColor=#A5BACB;resizable=0;" vertex="1" parent="1">
+          <mxGeometry x="326" y="367" width="218" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="movie_languages-header" value="movie_languages" style="fillColor=#163751;strokeColor=none;align=left;spacingLeft=12;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#FFFFFF;connectable=0;" vertex="1" parent="movie_languages">
+          <mxGeometry x="0" y="0" width="218" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="movie_languages-stripe-0" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="movie_languages">
+          <mxGeometry x="1" y="42" width="216" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="movie_languages-movie_id" value="movie_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="movie_languages">
+          <mxGeometry x="13" y="42" width="142" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="movie_languages-movie_id-key" value="PK/FK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="movie_languages">
+          <mxGeometry x="152" y="42" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="movie_languages-language_id" value="language_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="movie_languages">
+          <mxGeometry x="13" y="61" width="142" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="movie_languages-language_id-key" value="PK/FK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="movie_languages">
+          <mxGeometry x="152" y="61" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="movie_languages-stripe-2" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="movie_languages">
+          <mxGeometry x="1" y="80" width="216" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="movie_languages-is_original" value="is_original" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="movie_languages">
+          <mxGeometry x="13" y="80" width="142" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="users" value="" style="fillColor=#FFFFFF;strokeColor=#A5BACB;resizable=0;" vertex="1" parent="1">
+          <mxGeometry x="632" y="125" width="224" height="169" as="geometry" />
+        </mxCell>
+        <mxCell id="users-header" value="users" style="fillColor=#163751;strokeColor=none;align=left;spacingLeft=12;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#FFFFFF;connectable=0;" vertex="1" parent="users">
+          <mxGeometry x="0" y="0" width="224" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="users-stripe-0" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="users">
+          <mxGeometry x="1" y="42" width="222" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="users-user_id" value="user_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="users">
+          <mxGeometry x="13" y="42" width="148" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="users-user_id-key" value="PK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="users">
+          <mxGeometry x="158" y="42" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="users-name" value="name" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="users">
+          <mxGeometry x="13" y="61" width="148" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="users-stripe-2" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="users">
+          <mxGeometry x="1" y="80" width="222" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="users-address" value="address" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="users">
+          <mxGeometry x="13" y="80" width="148" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="users-email" value="email" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="users">
+          <mxGeometry x="13" y="99" width="148" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="users-stripe-4" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="users">
+          <mxGeometry x="1" y="118" width="222" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="users-password" value="password" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="users">
+          <mxGeometry x="13" y="118" width="148" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="users-role" value="role" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="users">
+          <mxGeometry x="13" y="137" width="148" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_methods" value="" style="fillColor=#FFFFFF;strokeColor=#A5BACB;resizable=0;" vertex="1" parent="1">
+          <mxGeometry x="928" y="125" width="214" height="169" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_methods-header" value="payment_methods" style="fillColor=#163751;strokeColor=none;align=left;spacingLeft=12;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#FFFFFF;connectable=0;" vertex="1" parent="payment_methods">
+          <mxGeometry x="0" y="0" width="214" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_methods-stripe-0" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="payment_methods">
+          <mxGeometry x="1" y="42" width="212" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_methods-payment_method_id" value="payment_method_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="payment_methods">
+          <mxGeometry x="13" y="42" width="138" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_methods-payment_method_id-key" value="PK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="payment_methods">
+          <mxGeometry x="148" y="42" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_methods-user_id" value="user_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="payment_methods">
+          <mxGeometry x="13" y="61" width="138" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_methods-user_id-key" value="FK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="payment_methods">
+          <mxGeometry x="148" y="61" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_methods-stripe-2" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="payment_methods">
+          <mxGeometry x="1" y="80" width="212" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_methods-payment_type" value="payment_type" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="payment_methods">
+          <mxGeometry x="13" y="80" width="138" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_methods-card_number" value="card_number" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="payment_methods">
+          <mxGeometry x="13" y="99" width="138" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_methods-stripe-4" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="payment_methods">
+          <mxGeometry x="1" y="118" width="212" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_methods-billing_address" value="billing_address" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="payment_methods">
+          <mxGeometry x="13" y="118" width="138" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_methods-is_active" value="is_active" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="payment_methods">
+          <mxGeometry x="13" y="137" width="138" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="screenings" value="" style="fillColor=#FFFFFF;strokeColor=#A5BACB;resizable=0;" vertex="1" parent="1">
+          <mxGeometry x="632" y="357" width="224" height="169" as="geometry" />
+        </mxCell>
+        <mxCell id="screenings-header" value="screenings" style="fillColor=#163751;strokeColor=none;align=left;spacingLeft=12;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#FFFFFF;connectable=0;" vertex="1" parent="screenings">
+          <mxGeometry x="0" y="0" width="224" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="screenings-stripe-0" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="screenings">
+          <mxGeometry x="1" y="42" width="222" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="screenings-screening_id" value="screening_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="screenings">
+          <mxGeometry x="13" y="42" width="148" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="screenings-screening_id-key" value="PK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="screenings">
+          <mxGeometry x="158" y="42" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="screenings-movie_id" value="movie_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="screenings">
+          <mxGeometry x="13" y="61" width="148" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="screenings-movie_id-key" value="FK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="screenings">
+          <mxGeometry x="158" y="61" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="screenings-stripe-2" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="screenings">
+          <mxGeometry x="1" y="80" width="222" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="screenings-theater_id" value="theater_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="screenings">
+          <mxGeometry x="13" y="80" width="148" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="screenings-theater_id-key" value="FK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="screenings">
+          <mxGeometry x="158" y="80" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="screenings-language_id" value="language_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="screenings">
+          <mxGeometry x="13" y="99" width="148" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="screenings-language_id-key" value="FK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="screenings">
+          <mxGeometry x="158" y="99" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="screenings-stripe-4" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="screenings">
+          <mxGeometry x="1" y="118" width="222" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="screenings-starts_at" value="starts_at" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="screenings">
+          <mxGeometry x="13" y="118" width="148" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="screenings-tickets_sold" value="tickets_sold" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="screenings">
+          <mxGeometry x="13" y="137" width="148" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="purchases" value="" style="fillColor=#FFFFFF;strokeColor=#A5BACB;resizable=0;" vertex="1" parent="1">
+          <mxGeometry x="928" y="357" width="214" height="188" as="geometry" />
+        </mxCell>
+        <mxCell id="purchases-header" value="purchases" style="fillColor=#163751;strokeColor=none;align=left;spacingLeft=12;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#FFFFFF;connectable=0;" vertex="1" parent="purchases">
+          <mxGeometry x="0" y="0" width="214" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="purchases-stripe-0" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="purchases">
+          <mxGeometry x="1" y="42" width="212" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="purchases-purchase_id" value="purchase_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="purchases">
+          <mxGeometry x="13" y="42" width="138" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="purchases-purchase_id-key" value="PK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="purchases">
+          <mxGeometry x="148" y="42" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="purchases-user_id" value="user_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="purchases">
+          <mxGeometry x="13" y="61" width="138" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="purchases-user_id-key" value="FK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="purchases">
+          <mxGeometry x="148" y="61" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="purchases-stripe-2" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="purchases">
+          <mxGeometry x="1" y="80" width="212" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="purchases-screening_id" value="screening_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="purchases">
+          <mxGeometry x="13" y="80" width="138" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="purchases-screening_id-key" value="FK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="purchases">
+          <mxGeometry x="148" y="80" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="purchases-payment_method_id" value="payment_method_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="purchases">
+          <mxGeometry x="13" y="99" width="138" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="purchases-payment_method_id-key" value="FK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="purchases">
+          <mxGeometry x="148" y="99" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="purchases-stripe-4" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="purchases">
+          <mxGeometry x="1" y="118" width="212" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="purchases-ticket_quantity" value="ticket_quantity" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="purchases">
+          <mxGeometry x="13" y="118" width="138" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="purchases-unit_price" value="unit_price" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="purchases">
+          <mxGeometry x="13" y="137" width="138" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="purchases-stripe-6" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="purchases">
+          <mxGeometry x="1" y="156" width="212" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="purchases-total_amount" value="total_amount" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="purchases">
+          <mxGeometry x="13" y="156" width="138" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="theaters" value="" style="fillColor=#FFFFFF;strokeColor=#A5BACB;resizable=0;" vertex="1" parent="1">
+          <mxGeometry x="632" y="570" width="224" height="131" as="geometry" />
+        </mxCell>
+        <mxCell id="theaters-header" value="theaters" style="fillColor=#163751;strokeColor=none;align=left;spacingLeft=12;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#FFFFFF;connectable=0;" vertex="1" parent="theaters">
+          <mxGeometry x="0" y="0" width="224" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="theaters-stripe-0" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="theaters">
+          <mxGeometry x="1" y="42" width="222" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="theaters-theater_id" value="theater_id" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="theaters">
+          <mxGeometry x="13" y="42" width="148" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="theaters-theater_id-key" value="PK" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=9.5;fontColor=#3B536B;align=right;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="theaters">
+          <mxGeometry x="158" y="42" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="theaters-capacity" value="capacity" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="theaters">
+          <mxGeometry x="13" y="61" width="148" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="theaters-stripe-2" value="" style="strokeColor=none;fillColor=#EEF5F9;connectable=0;" vertex="1" parent="theaters">
+          <mxGeometry x="1" y="80" width="222" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="theaters-supports_3d" value="supports_3d" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="theaters">
+          <mxGeometry x="13" y="80" width="148" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="theaters-enhanced_sound" value="enhanced_sound" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11.6;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="theaters">
+          <mxGeometry x="13" y="99" width="148" height="19.6" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-rule" value="" style="strokeColor=none;fillColor=#A5BACB;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="48" y="729" width="1094" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="PK  Primary key       FK  Foreign key       1  Exactly one       0..*  Zero or more" style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#162940;align=left;verticalAlign=middle;spacing=0;fontStyle=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="48" y="741" width="800" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="composite-note" value="Composite foreign keys pair the movie with an available language and the payment method with its owner." style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11;fontColor=#3B536B;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="48" y="767" width="800" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="catalog-note" value="Each seeded movie has at least one genre and exactly one original language. A unique index allows at most one original." style="text;html=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=11;fontColor=#3B536B;align=left;verticalAlign=middle;spacing=0;fontStyle=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="48" y="789" width="800" height="19" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,6 +1,6 @@
 # Movie Ticketing System
 
-A Python command-line application backed by MySQL for a single cinema. In this `refactoring` checkout, customers can search screenings, view purchase history and manage saved payment methods. The application opens the administrator or customer menu according to the authenticated account.
+A Python command-line application backed by MySQL for a single cinema. The application reads the authenticated user's role from MySQL and opens the customer or administrator menu.
 
 ## Set up the demo
 
@@ -67,9 +67,20 @@ Pass `--config path/to/config.ini` to use another configuration. For a standalon
 | Customer | `macro.walliani@example.test` | `SystemCustomerDemo!` |
 | Administrator | `r.wu@example.test` | `SystemAdminDemo!` |
 
-As the customer, choose option 1 and search for `Revengers`, `Action`, `English`, `2027-01-11`, `12:00` to find screening 8. On a fresh seed it shows 35 available seats at EUR 18.40. Options 3 and 4 open purchase history and payment methods.
+### Customer demo
 
-On `refactoring`, customer option 2 and administrator options 1–4 are placeholders. The published `main` contains booking, administrator scheduling and capacity actions, revenue analytics, the full five-query SQL file and the last-ticket race check. [Module map](src/README.md) · [SQL reports](sql/README.md)
+1. Choose **1. Search movie screenings** and enter `Revengers`, `Action`, `English`, `2027-01-11`, and `12:00`. On a fresh seed, screening 8 shows 35 available seats at EUR 18.40 each.
+2. Before the screening starts, choose **2. Buy tickets**, enter screening ID `8` and quantity `2`, then choose payment method `1`. The app confirms the purchase at EUR 36.80. After that screening's start time, use the fixed-time booking demonstration below or create a future screening for the live demo.
+3. Choose **3. View previous purchases** to see the receipt. Choose **4. Manage payment methods** to list, add, or deactivate a synthetic card.
+4. Choose **5. Exit** when finished.
+
+### Administrator demo
+
+1. Choose **1. Add a movie screening**. Select a movie, an available language, a theater, and a future date and time within opening hours.
+2. Choose **2. View the screening schedule** to see screenings, then **3. View remaining capacity** to see sold tickets and available seats. Both views accept an optional date.
+3. Choose **4. View analytics** to see ticket sales and revenue by movie, then **5. Exit** when finished. [Screening management guide](docs/screening_management.md)
+
+Run `SOURCE sql/queries.sql;` in the MySQL client with the demo database selected, or open and run the file in Workbench. It contains screening search, customer purchase history, schedule and capacity, revenue by movie, and movie occupancy above a threshold. [SQL reports](sql/README.md)
 
 ## Design assumptions
 
@@ -81,13 +92,13 @@ On `refactoring`, customer option 2 and administrator options 1–4 are placehol
 
 ## Booking and verification
 
-In published `main`, booking locks the screening row with `SELECT ... FOR UPDATE`, checks remaining capacity and commits the purchase and sold count together. A failure rolls back both writes. The booking exercise covers a successful purchase, an injected failure before commit and two independent buyers competing for the last ticket. The race ends at 10 of 10 sold with one new purchase row.
+Booking locks the screening row with `SELECT ... FOR UPDATE`, checks remaining capacity and commits the purchase and sold count together. A failure rolls back both writes.
 
-In `refactoring`, the transaction smoke test verifies commit and rollback through MySQL using a temporary genre record. The guide identifies the commands and fixtures for each branch. [Transaction checks and booking demonstration](docs/transactional_ticket_purchases.md)
+Use the transaction guide to run the booking rollback and last-ticket demonstrations on fresh databases and to exercise invalid inputs in the CLI. The race starts at 9 of 10 sold and ends at 10 of 10 sold with exactly one new purchase row. [Booking and verification guide](docs/transactional_ticket_purchases.md)
 
 ## Project files
 
 - [Assignment](project_requirements.pdf)
-- [Final ER diagram](ER_diagram.pdf) and [model notes](docs/er_diagram/README.md)
+- [Final ER diagram (PDF)](ER_diagram.pdf) and [model notes](docs/er_diagram/README.md)
 - [SQL files](sql/README.md)
 - [Python entry point and module map](src/README.md)

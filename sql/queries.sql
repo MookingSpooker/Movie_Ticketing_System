@@ -1,5 +1,5 @@
 -- Query 1, Screening search with all five filters.
--- Expected on a fresh seed: screaning 8, theater 4, 35 seats available
+-- Expected on a fresh seed: screening 8, theater 4, 35 seats available
 
 SELECT s.screening_id, m.title, m.release_date, s.starts_at,
         t.theater_id, l.name AS screening_language,
@@ -24,6 +24,7 @@ ORDER BY s.starts_at, s.screening_id;
 
 
 -- Query 2, Purchase history for demo customer 2
+-- src/purchase_history.py binds the signed-in customer's ID through WHERE p.user_id = %s.
 -- Expected on a fresh seed: purchases 5, 2, and 1 in that order
 
 SELECT p.purchase_id, m.title, s.theater_id, s.starts_at,

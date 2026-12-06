@@ -78,7 +78,7 @@ Pass `--config path/to/config.ini` to use another configuration. For a standalon
 
 1. Choose **1. Add a movie screening**. Select a movie, an available language, a theater, and a future date and time within opening hours.
 2. Choose **2. View the screening schedule** to see screenings, then **3. View remaining capacity** to see sold tickets and available seats. Both views accept an optional date.
-3. Choose **4. View analytics** to see ticket sales and revenue by movie, then **5. Exit** when finished. [Screening management guide](docs/screening_management.md)
+3. Choose **4. View analytics** and select **1. Revenue by movie**, **2. Occupancy by weekday and time**, or **3. Sold-out screenings by movie**. For occupancy and sellouts, enter the first and last dates in YYYY-MM-DD format. Occupancy groups completed screenings by weekday and three-hour start time. The sellout report shows completed screenings, fully booked screenings, and the sellout percentage by movie. For movies without completed screenings, the percentage is shown as N/A. Choose **4. Back** to return to the administrator menu and **5. Exit** when finished. [Screening management guide](docs/screening_management.md)
 
 Run `SOURCE sql/queries.sql;` in the MySQL client with the demo database selected, or open and run the file in Workbench. It contains screening search, customer purchase history, schedule and capacity, revenue by movie, and movie occupancy above a threshold. [SQL reports](sql/README.md)
 

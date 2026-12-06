@@ -1,6 +1,6 @@
 """Administrator menu and administrator actions"""
 
-from analytics import view_movie_revenue
+from analytics import view_movie_revenue, view_occupancy_by_slot, view_sold_out_by_movie
 from screening_management import (
     add_screening_prompt,
     view_capacity_prompt,
@@ -14,6 +14,13 @@ Administrator menu
 3. View remaining capacity
 4. View analytics
 5. Exit"""
+
+ANALYTICS_MENU = """
+Analytics menu
+1. Revenue by movie
+2. Occupancy by weekday and time
+3. Sold-out screenings by movie
+4. Back"""
 
 
 def is_admin(user):
@@ -46,11 +53,24 @@ def view_capacity(connection, user):
     view_capacity_prompt(connection)
 
 
-def view_analytics(connection, user):
+def show_analytics_submenu(connection, user):
     if not is_admin(user):
         return
 
-    view_movie_revenue(connection)
+    while True:
+        print(ANALYTICS_MENU)
+        choice = input("Choice: ").strip()
+
+        if choice == "1":
+            view_movie_revenue(connection)
+        elif choice == "2":
+            view_occupancy_by_slot(connection)
+        elif choice == "3":
+            view_sold_out_by_movie(connection)
+        elif choice == "4":
+            return
+        else:
+            print("Invalid choice. Enter a number from 1 to 4")
 
 
 def admin_menu(connection, user):
@@ -69,7 +89,7 @@ def admin_menu(connection, user):
         elif choice == "3":
             view_capacity(connection, user)
         elif choice == "4":
-            view_analytics(connection, user)
+            show_analytics_submenu(connection, user)
         elif choice == "5":
             print("Goodbye")
             return

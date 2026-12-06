@@ -49,9 +49,6 @@ so it gives the same answer on any computer, whatever its own time zone:
 - Summer time runs from 01:00 UTC on the last Sunday of March to 01:00 UTC on
   the last Sunday of October (the EU rule).
 
-This was checked against Python's time zone database at every half hour
-around each change from 2024 to 2030, with no differences.
-
 ## Concurrent additions
 
 `create_screening()` does the checks and the insert in one transaction:

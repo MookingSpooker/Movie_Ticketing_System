@@ -119,7 +119,7 @@ The test checks that a failed booking leaves 5 sold tickets and 1 purchase, then
 
 | Member | Contributions |
 | --- | --- |
-| Elvin | Synthetic demo data, repository structure and development environment, README and documentation, ER diagram, and the CLI (`main.py` and the client and admin menus, built on Giacomo's and Ryder's functions). |
+| Elvin | Synthetic demo data, repository structure and development environment, README and documentation, ER diagram, and the CLI (`main.py` and the client and admin menus, built on other contributor's functions). |
 | Giacomo | Login with role-based access, admin screening management, and ticket pricing with its checks. |
 | Ryder | Client screening search, payment methods and purchase history, ticket booking, the transaction check, and queries 1–2. |
 | Marco | `schema.sql`, `database.py` and the connection check, admin analytics, the last-ticket concurrency check, and queries 3–5, testing and debugging (tests/). |

@@ -34,6 +34,7 @@ Movie_Ticketing_System/
 |-- sql/
 |   `-- schema.sql         # Creates the cinema tables
 |-- tests/
+|   |-- check_last_ticket.py  # Checks two competing purchases of the last ticket
 |   |-- check_transactions.py # Checks commit and rollback in a test database
 |   `-- test.sql            # Manual SQL connection checks
 |-- docs/
@@ -149,17 +150,32 @@ password from section 4 to connect to the server.
 
 #### Reset the last-ticket fixture
 
-Use a separate disposable database such as `movie_ticketing_race`. Before
-each run, start with an empty copy of that database and load `sql/schema.sql`
-followed by `data.sql`. Point both test connections at the same database.
-Reloading both scripts restores the screening counter and the purchases that
-account for it.
+Create a separate, empty test database such as `movie_ticketing_race` and load
+`sql/schema.sql` followed by `data.sql`. Grant the MySQL user `SELECT`, `INSERT`,
+and `UPDATE` on this database. Create the Git-ignored `private/` directory if
+needed and copy `config.example.ini` to `private/config.race.ini`. Set
+`database` and the connection settings for the test database there.
 
-Before a run, confirm that screening `15` has a capacity of 10, two purchases
-totaling 9 tickets, and 1 seat remaining. Use **January 10, 2027 at 12:00 in
-`Europe/Rome`** as the test's reference time. Screening `15` starts on
-January 15, 2027 at 18:00. The [scenario guide](docs/demo_data.md#scenario-ids)
-lists the other screenings and their expected results.
+Run the check from the repository root. On macOS or Linux:
+
+```sh
+.venv/bin/python -B tests/check_last_ticket.py --config private/config.race.ini
+```
+
+On Windows (PowerShell):
+
+```powershell
+.\.venv\Scripts\python.exe -B tests/check_last_ticket.py --config private/config.race.ini
+```
+
+The test starts at 9 tickets sold out of 10 for screening `15`. It shows both
+connection IDs, one confirmed purchase, one rejection, and the final total of
+10 tickets sold with exactly one new purchase row. It uses a fixed clock of
+January 10, 2027 at 12:00 in `Europe/Rome`, before the screening starts.
+
+The successful purchase stays in the test database for inspection. Before a
+repeat run, load both SQL scripts into an empty test database again and point
+the test config at it. See the [transaction walkthrough](docs/transactional_ticket_purchases.md#last-ticket-demonstration).
 
 ## 4. Configure your connection
 

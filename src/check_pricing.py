@@ -1,4 +1,4 @@
-"""Verify ticket prices against the demo data scenarios in docs/demo_data.md"""
+"""Verify ticket prices for the demo screenings in sql/data.sql"""
 
 from datetime import date, datetime
 from decimal import Decimal
@@ -47,7 +47,7 @@ def main():
         print(f"{failures} of {len(CASES)} pricing checks failed", file=sys.stderr)
         return 1
 
-    print(f"PASS: all {len(CASES)} pricing scenarios match docs/demo_data.md")
+    print(f"PASS: all {len(CASES)} demo pricing scenarios matched")
     return 0
 
 

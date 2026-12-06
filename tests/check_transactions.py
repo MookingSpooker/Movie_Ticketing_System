@@ -104,7 +104,7 @@ def main():
         )
         return 1
 
-    print("PASS: ROLLBACK removed the uncommitted row")
+    print("PASS: ROLLBACK remove the uncommitted row")
     print("PASS: COMMIT made the row visible to another connection")
     print("PASS: The committed test row was cleaned up.")
     return 0

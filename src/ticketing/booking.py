@@ -3,8 +3,8 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from payment_methods import MAX_PAYMENT_METHOD_ID, list_payment_methods
-from pricing import ticket_price
+from .payment_methods import MAX_PAYMENT_METHOD_ID, list_payment_methods
+from .pricing import ticket_price
 
 
 MAX_SCREENING_ID = 4_294_967_295 # MYSQL INT UNSIGNED max num
@@ -17,7 +17,7 @@ class BookingRejected(Exception):
 def purchase_tickets(
         connection, user, screening_id, quantity, payment_method_id, *, now=None
 ):
-    """Return (purchase_id, total_amount) after committing a successful booking"""
+    """Return (purchase_id, totla _amount) after committing a successful booking"""
     if user['role'] != "customer":
         raise BookingRejected("Only customers can buy tickets")
     if type(screening_id) is not int or not 1 <= screening_id <= MAX_SCREENING_ID:
@@ -162,7 +162,7 @@ def handle_buy_tickets(connection, user):
     except BookingRejected as error:
         print(f"Purchase rejected. {error}")
     except ZoneInfoNotFoundError:
-        print("Purchase unavailable. Install the project's timezone data dependency.")
+        print("Purchase unavailable. INstall the project's timezone data dependancy.")
     else:
         print(
             f"Purchase #{purchase_id} confirmed. "

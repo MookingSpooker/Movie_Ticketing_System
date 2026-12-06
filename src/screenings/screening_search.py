@@ -1,14 +1,15 @@
 """Search cinema screenings using optional filters."""
 
 import argparse
+from contextlib import nullcontext
 from datetime import date, time
 from pathlib import Path
 import sys
+
 import mysql.connector
 
 from database import CONFIG_FILE, get_connection
-from pricing import ticket_price
-from contextlib import nullcontext
+from ticketing.pricing import ticket_price
 
 
 SCREENING_SELECT = """

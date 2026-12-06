@@ -4,7 +4,7 @@ from datetime import date, datetime, time, timedelta, timezone
 
 from mysql.connector import Error
 
-from screening_search import parse_date, parse_time
+from .screening_search import parse_date, parse_time
 
 
 OPENING_TIME = time(10, 0)

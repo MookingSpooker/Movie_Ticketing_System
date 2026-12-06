@@ -60,7 +60,11 @@ Set the `[mysql]` fields in `config.ini` to match your local server, database an
 .venv/bin/python -B src/main.py
 ```
 
-Pass `--config path/to/config.ini` to use another configuration. For a standalone diagnostic, run `src/check_connection.py` with the same interpreter and configuration. Add `--title "Revengers Mid-Game"` to check a known seed movie.
+Pass `--config path/to/config.ini` to use another configuration. To run the database diagnostics separately, activate the project's Python environment and run this command from the repository root.
+
+```sh
+python -B src/database_diagnostics.py --title "Revengers Mid-Game"
+```
 
 | Role | Demo email | Synthetic password |
 | --- | --- | --- |
@@ -70,7 +74,7 @@ Pass `--config path/to/config.ini` to use another configuration. For a standalon
 ### Customer demo
 
 1. Choose **1. Search movie screenings** and enter `Revengers`, `Action`, `English`, `2027-01-11`, and `12:00`. On a fresh seed, screening 8 shows 35 available seats at EUR 18.40 each.
-2. Before the screening starts, choose **2. Buy tickets**, enter screening ID `8` and quantity `2`, then choose payment method `1`. The app confirms the purchase at EUR 36.80. After that screening's start time, use the fixed-time booking demonstration below or create a future screening for the live demo.
+2. Before 12:00 on 11 January 2027 (Europe/Rome), choose **2. Buy tickets**, enter screening ID `8` and quantity `2`, then choose payment method `1`. The app confirms the purchase at EUR 36.80. After that screening's start time, use the fixed-time booking demonstration or create a future screening for the live demo. [Booking rollback and success](docs/transactional_ticket_purchases.md#booking-rollback-and-success)
 3. Choose **3. View previous purchases** to see the receipt. Choose **4. Manage payment methods** to list, add, or deactivate a synthetic card.
 4. Choose **5. Exit** when finished.
 
@@ -78,7 +82,7 @@ Pass `--config path/to/config.ini` to use another configuration. For a standalon
 
 1. Choose **1. Add a movie screening**. Select a movie, an available language, a theater, and a future date and time within opening hours.
 2. Choose **2. View the screening schedule** to see screenings, then **3. View remaining capacity** to see sold tickets and available seats. Both views accept an optional date.
-3. Choose **4. View analytics** and select **1. Revenue by movie**, **2. Occupancy by weekday and time**, or **3. Sold-out screenings by movie**. For occupancy and sellouts, enter the first and last dates in YYYY-MM-DD format. Occupancy groups completed screenings by weekday and three-hour start time. The sellout report shows completed screenings, fully booked screenings, and the sellout percentage by movie. For movies without completed screenings, the percentage is shown as N/A. Choose **4. Back** to return to the administrator menu and **5. Exit** when finished. [Screening management guide](docs/screening_management.md)
+3. Choose **4. View analytics** to see ticket sales and revenue by movie, then **5. Exit** when finished.
 
 Run `SOURCE sql/queries.sql;` in the MySQL client with the demo database selected, or open and run the file in Workbench. It contains screening search, customer purchase history, schedule and capacity, revenue by movie, and movie occupancy above a threshold. [SQL reports](sql/README.md)
 
@@ -94,7 +98,13 @@ Run `SOURCE sql/queries.sql;` in the MySQL client with the demo database selecte
 
 Booking locks the screening row with `SELECT ... FOR UPDATE`, checks remaining capacity and commits the purchase and sold count together. A failure rolls back both writes.
 
-Use the transaction guide to run the booking rollback and last-ticket demonstrations on fresh databases and to exercise invalid inputs in the CLI. The race starts at 9 of 10 sold and ends at 10 of 10 sold with exactly one new purchase row. [Booking and verification guide](docs/transactional_ticket_purchases.md)
+To check rollback, prepare a fresh booking test database and activate the project's Python environment. Run this command from the repository root. [Test database setup](docs/transactional_ticket_purchases.md#test-databases)
+
+```sh
+python -B tests/check_booking_rollback.py --config private/config.booking.ini
+```
+
+The test checks that a failed booking leaves 5 sold tickets and 1 purchase, then verifies that a successful retry leaves 7 sold tickets and 2 purchases. Use the transaction guide for the separate last-ticket race and invalid-input checks. [Booking and verification guide](docs/transactional_ticket_purchases.md)
 
 ## Project files
 
@@ -102,6 +112,8 @@ Use the transaction guide to run the booking rollback and last-ticket demonstrat
 - [Final ER diagram (PDF)](ER_diagram.pdf) and [model notes](docs/er_diagram/README.md)
 - [SQL files](sql/README.md)
 - [Python entry point and module map](src/README.md)
+- [Screening search, scheduling, and capacity](src/screenings/README.md)
+- [Ticket prices, payments, and the booking transaction](src/ticketing/README.md)
 
 ## Team contributions
 
@@ -110,4 +122,4 @@ Use the transaction guide to run the booking rollback and last-ticket demonstrat
 | Elvin | Synthetic demo data, repository structure and development environment, README and documentation, ER diagram, and the CLI (`main.py` and the client and admin menus, built on Giacomo's and Ryder's functions). |
 | Giacomo | Login with role-based access, admin screening management, and ticket pricing with its checks. |
 | Ryder | Client screening search, payment methods and purchase history, ticket booking, the transaction check, and queries 1–2. |
-| Marco | `schema.sql`, `database.py` and the connection check, admin analytics, the last-ticket concurrency check, and queries 3–5. |
+| Marco | `schema.sql`, `database.py` and the connection check, admin analytics, the last-ticket concurrency check, and queries 3–5, testing and debugging (tests/). |

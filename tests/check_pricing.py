@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from pricing import ticket_price
+from ticketing.pricing import ticket_price
 
 
 # (screening ID, 3D, enhanced sound, release date, screening start, expected)

@@ -77,7 +77,7 @@ def check_connection(config_file=CONFIG_FILE, title=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=CONFIG_FILE)
-    parser.add_argument("--title", default=None)
+    parser.add_argument("--title", default="Schindler's List")
     args = parser.parse_args()
 
     if check_connection(args.config, args.title):

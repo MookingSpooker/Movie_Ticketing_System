@@ -42,7 +42,7 @@ def last_sunday(year, month):
 
 
 def cinema_now():
-    """Return the current time in Rome (A06), calculated from UTC
+    """Return the current time in Rome, calculated from UTC
 
     Rome is UTC+1 in winter and UTC+2 in summer. Summer time runs from
     01:00 UTC on the last Sunday of March to 01:00 UTC on the last
@@ -82,7 +82,7 @@ def find_overlap(cursor, theater_id, starts_at, ends_at):
     for screening_id, title, other_start, duration_min in cursor.fetchall():
         other_end = other_start + timedelta(minutes=duration_min)
         # Two screenings overlap when each one starts before the other ends.
-        # Starting exactly when the other ends is allowed (A07).
+        # Starting exactly when the other ends is allowed.
         if other_start < ends_at and starts_at < other_end:
             return (
                 f"Theater {theater_id} is busy with screening #{screening_id} "

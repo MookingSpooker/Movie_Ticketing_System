@@ -13,7 +13,7 @@ CENT = Decimal("0.01")
 
 
 def second_anniversary(release_date):
-    """Return the last screening date that gets no discount (A12)"""
+    """Return the last screening date that gets no discount"""
     year = release_date.year + DISCOUNT_AFTER_YEARS
 
     try:

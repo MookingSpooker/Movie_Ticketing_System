@@ -11,6 +11,6 @@
 | View purchase history | [purchase_history.py](purchase_history.py) lists the authenticated customer’s recorded purchases and amounts. |
 | Add a screening | [screening_management.py](screening_management.py) validates the theater, movie, language, start, opening hours, and overlaps before saving. |
 | View schedule and remaining capacity | [screening_management.py](screening_management.py) lists the screening schedule and seat counts, with an optional date filter. |
-| View analytics | [analytics.py](analytics.py) shows total ticket sales and revenue by movie. |
+| View analytics | [analytics.py](analytics.py) shows ticket sales and revenue by movie, occupancy by weekday and start time, and sold-out screenings by movie. Occupancy and sellouts use completed screenings in the selected date range. |
 
 [Run the CLI](../README.md#run-and-sign-in) · [Booking rollback and last-ticket checks](../docs/transactional_ticket_purchases.md)

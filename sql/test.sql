@@ -1,3 +1,0 @@
-SELECT VERSION();  
-SELECT CURRENT_USER();
-SELECT 1+1 as result;

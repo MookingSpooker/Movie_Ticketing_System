@@ -1,27 +1,27 @@
-# Administrator screening management for issue #11
+# Administrator screening management
 
 Administrators can add a screening, view the schedule, and view the remaining
-capacity of each screening. This covers ADM01–ADM03 and RULE01–RULE03 in the
-[acceptance criteria](acceptance_criterias.md).
-[screening_management.py](../src/screening_management.py) · [admin.py](../src/admin.py)
+capacity of each screening. The assignment describes the scheduling rules in
+section 2.3 and the administrator menu in step 5. [Assignment](../project_requirements.pdf) · [Screening implementation](../src/screening_management.py)
 
 ## Using it
 
-Run `src/main.py`, sign in as the demo administrator, and choose:
+Run the CLI and sign in as the demo administrator. [Run and sign in](../README.md#run-and-sign-in)
 
 | Option | What happens |
 | --- | --- |
 | **1. Add a movie screening** | Lists the movies, then the languages available for the chosen movie, then the theaters. Asks for a date and start time and either saves the screening or prints why it was rejected. |
 | **2. View the screening schedule** | Shows each screening's theater, start and end time, movie, and language. Press Enter for all dates or type one date. |
 | **3. View remaining capacity** | Shows tickets sold, capacity, and remaining seats for each screening, with the same date filter. |
+| **4. View analytics** | Shows ticket sales and revenue by movie. |
 
 Every option checks the administrator role again when it is called, so a
 customer account cannot run it even if the function is reached directly.
 
 ## Rules checked when adding a screening
 
-All times use the cinema clock in `Europe/Rome` (A06). A screening is rejected
-when any of the following is true. Nothing is saved for a rejected screening.
+All times use the cinema clock in `Europe/Rome`. Each validation failure
+rejects the screening before saving it.
 `create_screening()` returns `None` when the screening is saved, or the reason
 it was rejected.
 
@@ -29,15 +29,16 @@ it was rejected.
 | --- | --- |
 | Future only | The start is not strictly after the current cinema time. |
 | References | The movie or theater does not exist. |
-| Language (RULE01, A05) | The language is not in the movie's `movie_languages` rows. |
-| Opening hours (RULE02) | It starts before 10:00, or `start + duration` is later than 23:59 on the same day. Ending at exactly 23:59 is allowed, and any screening that runs past midnight is rejected. |
-| Overlap (RULE03, A07) | Another screening in the same theater satisfies `existing_start < new_end AND new_start < existing_end`. A screening may start exactly when the previous one ends, and different theaters may run at the same time. |
+| Language | The language is not in the movie's `movie_languages` rows. |
+| Opening hours | It starts before 10:00, or `start + duration` is later than 23:59 on the same day. Ending at exactly 23:59 is allowed, and any screening that runs past midnight is rejected. |
+| Overlap | Another screening in the same theater satisfies `existing_start < new_end AND new_start < existing_end`. A screening may start exactly when the previous one ends, and different theaters may run at the same time. |
 
 The end time is not stored. Python calculates it as `starts_at` plus
 `movies.duration_min` minutes. Every screening fits inside one day, so the
 overlap check only reads the same theater's screenings on the same date and
-compares each pair in Python. The schedule's date filter uses a plain range,
-`starts_at >= day AND starts_at < next day`, instead of SQL date functions.
+compares each pair in Python. The overlap query, schedule and capacity views
+use an inclusive range from the selected date's first instant through its
+last. This also supports `9999-12-31`.
 
 ### The cinema clock
 
@@ -71,9 +72,9 @@ Additions to different theaters do not wait for each other.
 
 ## Checking the rules
 
-`create_screening()` takes an optional `now` argument, so the rules can be
-checked against a fixed reference time (A14) rather than today's date. With
-`now = 2027-01-10 12:00` on a fresh seed, these cases cover each rule:
+`create_screening()` takes an optional `now` argument so the rules can be
+checked against a fixed reference time. Use `now = 2027-01-10 12:00` on a fresh
+seed for the following checks.
 
 | Movie | Theater | Language | Start | Expected |
 | --- | --- | --- | --- | --- |
@@ -88,7 +89,6 @@ checked against a fixed reference time (A14) rather than today's date. With
 | 2 | 2 | 3 | 2027-01-13 10:00 | Rejected, Mandarin is not available for movie 2 |
 | 1 | 2 | 1 | 2027-01-10 12:00 | Rejected, not in the future |
 
-Each "Saved" row is checked on its own against the fresh seed. Saving one of
-them changes the schedule for the rows that follow. After adding screenings
-in the app, reload `sql/schema.sql` and `data.sql` to return to the demo data
-([reset steps](../README.md#load-and-reset-the-demo-data)).
+Check each "Saved" row against a fresh seed. Saving one changes the schedule
+for the rows that follow. To repeat the demo, load both SQL scripts into a fresh
+disposable database and point the app at that database. [Database setup](../README.md#set-up-the-demo)

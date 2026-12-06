@@ -1,6 +1,6 @@
 # Movie Ticketing System ER Diagram
 
-This diagram gives an overview of what the cinema database stores and how the data fits together. It shows the eight entities, their identifiers and attributes, and how they are related. [View the final diagram](../../ER_diagram.pdf) · [Editable draw.io file](movie_ticketing_er_diagram.drawio) · [View the original diagram](movie_ticketing_er_diagram_baseline.png)
+This diagram gives an overview of what the cinema database stores and how the data fits together. It shows the eight entities, their identifiers and attributes, and how they are related. [View the final diagram](../../ER_diagram.pdf) · [Editable draw.io file](movie_ticketing_er_diagram.drawio)
 
 ## How the entities are related
 

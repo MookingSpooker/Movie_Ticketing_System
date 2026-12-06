@@ -3,8 +3,8 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from payment_methods import MAX_PAYMENT_METHOD_ID, list_payment_methods
-from pricing import ticket_price
+from .payment_methods import MAX_PAYMENT_METHOD_ID, list_payment_methods
+from .pricing import ticket_price
 
 
 MAX_SCREENING_ID = 4_294_967_295 # MYSQL INT UNSIGNED max num

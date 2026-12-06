@@ -1,9 +1,9 @@
 """Client menu and client actions"""
 
-from payment_methods import manage_payment_methods
-from purchase_history import view_previous_purchases
-from screening_search import run_screening_search
-from booking import handle_buy_tickets
+from screenings.screening_search import run_screening_search
+from ticketing.booking import handle_buy_tickets
+from ticketing.payment_methods import manage_payment_methods
+from ticketing.purchase_history import view_previous_purchases
 
 
 CLIENT_MENU = """

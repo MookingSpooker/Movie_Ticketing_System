@@ -13,8 +13,8 @@ import mysql.connector
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from booking import BookingRejected, purchase_tickets
 from database import get_connection
+from ticketing.booking import BookingRejected, purchase_tickets
 
 
 SCREENING_ID = 15

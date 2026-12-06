@@ -7,7 +7,7 @@ import sys
 import mysql.connector
 
 from admin import admin_menu
-from check_connection import check_database, print_database_error
+from database_diagnostics import check_database, print_database_error
 from client import client_menu
 from database import CONFIG_FILE, get_connection
 from login import login

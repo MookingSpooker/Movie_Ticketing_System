@@ -1,7 +1,7 @@
 """Administrator menu and administrator actions"""
 
 from analytics import view_movie_revenue
-from screening_management import (
+from screenings.screening_management import (
     add_screening_prompt,
     view_capacity_prompt,
     view_schedule_prompt,

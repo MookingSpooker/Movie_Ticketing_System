@@ -24,7 +24,7 @@ ORDER BY s.starts_at, s.screening_id;
 
 
 -- Query 2, Purchase history for demo customer 2
--- src/purchase_history.py binds the signed-in customer's ID through WHERE p.user_id = %s.
+-- src/ticketing/purchase_history.py binds the signed-in customer's ID through WHERE p.user_id = %s.
 -- Expected on a fresh seed: purchases 5, 2, and 1 in that order
 
 SELECT p.purchase_id, m.title, s.theater_id, s.starts_at,

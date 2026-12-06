@@ -1,6 +1,6 @@
 # Transactional ticket purchases
 
-Booking locks the selected screening with `SELECT ... FOR UPDATE` and checks capacity against the locked sold count. A competing buyer waits for that lock and then reads the updated count. The transaction verifies an active payment method owned by the customer, inserts the purchase, and updates `screenings.tickets_sold`. Commit saves both writes, and rollback undoes both. [Booking implementation](../src/booking.py)
+Booking locks the selected screening with `SELECT ... FOR UPDATE` and checks capacity against the locked sold count. A competing buyer waits for that lock and then reads the updated count. The transaction verifies an active payment method owned by the customer, inserts the purchase, and updates `screenings.tickets_sold`. Commit saves both writes, and rollback undoes both. [Booking implementation](../src/ticketing/booking.py)
 
 ## Test databases
 
@@ -15,71 +15,14 @@ Create a fresh disposable database for each demonstration. Follow the main setup
 
 ## Booking rollback and success
 
-Save this example as `private/check_booking_rollback.py`. It buys two tickets for screening 8 as customer 2 using payment method 1. A fixed Rome time keeps the scenario reproducible. The first attempt raises an error at commit, after both writes. The example checks the sold count and purchase count from the buyer connection and a separate observer. The second attempt runs normally and saves the purchase.
-
-```python
-from datetime import datetime
-from decimal import Decimal
-from pathlib import Path
-import sys
-from unittest.mock import patch
-from zoneinfo import ZoneInfo
-
-root = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(root / "src"))
-
-from booking import purchase_tickets
-from database import get_connection
-
-
-def screening_state(connection):
-    with connection.cursor() as cursor:
-        cursor.execute(
-            """
-            SELECT s.tickets_sold, COUNT(p.purchase_id)
-            FROM screenings AS s
-            LEFT JOIN purchases AS p ON p.screening_id = s.screening_id
-            WHERE s.screening_id = %s
-            GROUP BY s.screening_id, s.tickets_sold
-            """,
-            (8,),
-        )
-        state = cursor.fetchone()
-    connection.rollback()
-    return state
-
-
-config = root / "private" / "config.booking.ini"
-customer = {"user_id": 2, "role": "customer"}
-now = datetime(2027, 1, 10, 12, 0, tzinfo=ZoneInfo("Europe/Rome"))
-failure = RuntimeError("Injected failure before commit")
-
-with get_connection(config) as buyer, get_connection(config) as observer:
-    assert screening_state(observer) == (5, 1), "Load a fresh demo database"
-    with patch.object(buyer, "commit", side_effect=failure):
-        try:
-            purchase_tickets(buyer, customer, 8, 2, 1, now=now)
-        except RuntimeError as error:
-            if error is not failure:
-                raise
-        else:
-            raise AssertionError("Expected the booking to fail before commit")
-
-    assert screening_state(buyer) == screening_state(observer) == (5, 1)
-    print("After rollback: 5 sold, 1 purchase")
-
-    purchase_id, total = purchase_tickets(buyer, customer, 8, 2, 1, now=now)
-    assert screening_state(observer) == (7, 2)
-    assert total == Decimal("36.80")
-    print(f"After commit: 7 sold, 2 purchases. Purchase #{purchase_id} cost EUR {total:.2f}")
-```
+The check buys two tickets for screening 8 as customer 2 using payment method 1. It uses a fixed Rome time, so it can run after the demo screening date. The first attempt confirms that both writes are visible to the buyer before forcing an error at commit. After rollback, the buyer and a separate observer both see 5 sold tickets and 1 purchase. The retry commits and the observer sees 7 sold tickets and 2 purchases. [Booking rollback check](../tests/check_booking_rollback.py)
 
 | Platform | Command |
 | --- | --- |
-| Windows (PowerShell) | `.\.venv\Scripts\python.exe -B private/check_booking_rollback.py` |
-| macOS / Linux | `.venv/bin/python -B private/check_booking_rollback.py` |
+| Windows (PowerShell) | `.\.venv\Scripts\python.exe -B tests/check_booking_rollback.py --config private/config.booking.ini` |
+| macOS / Linux | `.venv/bin/python -B tests/check_booking_rollback.py --config private/config.booking.ini` |
 
-Load the schema and seed into a fresh database before repeating the example.
+The successful retry saves a purchase in the test database. Load the schema and seed into a fresh database before repeating the check.
 
 ## Race for the last ticket
 

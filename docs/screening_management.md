@@ -2,7 +2,7 @@
 
 Administrators can add a screening, view the schedule, and view the remaining
 capacity of each screening. The assignment describes the scheduling rules in
-section 2.3 and the administrator menu in step 5. [Assignment](../project_requirements.pdf) · [Screening implementation](../src/screening_management.py)
+section 2.3 and the administrator menu in step 5. [Assignment](../project_requirements.pdf) · [Screening implementation](../src/screenings/screening_management.py)
 
 ## Using it
 
@@ -36,9 +36,9 @@ it was rejected.
 The end time is not stored. Python calculates it as `starts_at` plus
 `movies.duration_min` minutes. Every screening fits inside one day, so the
 overlap check only reads the same theater's screenings on the same date and
-compares each pair in Python. The overlap query, schedule and capacity views
-use an inclusive range from the selected date's first instant through its
-last. This also supports `9999-12-31`.
+compares each pair in Python. The overlap query and the date-filtered schedule
+and capacity views use a range from midnight on the selected date up to, but
+excluding, the next midnight.
 
 ### The cinema clock
 

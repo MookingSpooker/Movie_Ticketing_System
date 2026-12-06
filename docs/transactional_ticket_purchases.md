@@ -197,8 +197,22 @@ the menu before January 11, 2027 at 12:00 in `Europe/Rome`.
 
 ## Last-ticket demonstration
 
-Issue #14 owns the two-connection demonstration. Use screening `15` on a
-fresh seed with capacity 10 and nine tickets sold, with the fixed reference
-time from the demo guide. Two one-ticket attempts should produce one success,
-one rejection, and a final sold count of 10 with exactly one new purchase row.
-[Last-ticket fixture](demo_data.md#scenario-ids)
+Run [`tests/check_last_ticket.py`](../tests/check_last_ticket.py) using the
+[README setup and commands](../README.md#reset-the-last-ticket-fixture).
+The test first checks that screening `15` has 10 seats and exactly two
+existing purchases totaling 9 tickets.
+
+The script opens two independent MySQL connections. Each buyer pauses at a
+`Barrier` until both connections are ready. Then both buyers call the same
+`purchase_tickets()` function used by the customer menu, each for one ticket.
+MySQL's screening-row lock allows one buyer at a time to check capacity and
+finish the transaction. Either buyer can win.
+
+The script checks that one purchase succeeded and the other was rejected with
+zero tickets remaining. It reads the stored rows again and verifies 10 tickets
+sold, the original purchases intact, and exactly one new one-ticket purchase.
+Load the [last-ticket fixture](demo_data.md#scenario-ids) into an empty test
+database before each repeat run.
+
+Verified on two fresh MySQL 8.0.46 databases. Both runs passed, and a second
+run on each already-used database exited before attempting another purchase.

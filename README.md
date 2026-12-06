@@ -85,14 +85,6 @@ In published `main`, booking locks the screening row with `SELECT ... FOR UPDATE
 
 In `refactoring`, the transaction smoke test verifies commit and rollback through MySQL using a temporary genre record. The guide identifies the commands and fixtures for each branch. [Transaction checks and booking demonstration](docs/transactional_ticket_purchases.md)
 
-## Contributions recorded in Git
-
-- **Marco** designed the baseline ER model and schema and refactored CLI startup (`ced9e4d`, `4ce0db0`, `1280512`). In published `main`, Marco added the five-query set, revenue analytics and the last-ticket check (`bf63f81`, `4b709b3`).
-- **Giacomo Mazzarella** implemented login, role menus and ticket pricing with its check (`cca805e`, `12f89e3`, `f69d51b`). The scheduling implementation is in published `main` (`dced883`).
-- **MookingSpooker** prepared demo data, connection and transaction checks, customer search, payment methods and purchase history (`b150cd6`, `a309be5`, `7ce72c1`, `e390f40`, `a96fad8`). The booking implementation is in published `main` (`2c954a2`).
-
-Names follow Git author records. A separate team roster and contributions made outside Git could not be verified.
-
 ## Project files
 
 - [Assignment](project_requirements.pdf)

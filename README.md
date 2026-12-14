@@ -2,6 +2,8 @@
 
 A Python command-line application backed by MySQL for a single cinema. The application reads the authenticated user's role from MySQL and opens the customer or administrator menu.
 
+The [optional local web app](dashboard/README.md) runs alongside the submitted CLI. Its separate setup uses the same local MySQL database and demo accounts.
+
 ## Set up the demo
 
 Use Python 3.12 and MySQL Community Server 8.0.46. Start MySQL and run the commands below from the repository root. The Python connector is pinned in [requirements.txt](requirements.txt).

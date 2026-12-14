@@ -196,21 +196,24 @@ def parse_id(value, label):
     return number
 
 
-def print_movies(connection):
+def fetch_movies(connection):
     with connection.cursor() as cursor:
         cursor.execute(
             "SELECT movie_id, title, duration_min FROM movies ORDER BY movie_id"
         )
         movies = cursor.fetchall()
     connection.rollback()
+    return movies
 
+
+def print_movies(connection):
+    movies = fetch_movies(connection)
     print("\nMovies")
     for movie_id, title, duration_min in movies:
         print(f"#{movie_id} {title} ({duration_min} min)")
 
 
-def print_movie_languages(connection, movie_id):
-    """Print the movie's languages and return False if it has none"""
+def fetch_movie_languages(connection, movie_id):
     with connection.cursor() as cursor:
         cursor.execute(
             """
@@ -224,7 +227,12 @@ def print_movie_languages(connection, movie_id):
         )
         languages = cursor.fetchall()
     connection.rollback()
+    return languages
 
+
+def print_movie_languages(connection, movie_id):
+    """Print the movie's languages and return False if it has none"""
+    languages = fetch_movie_languages(connection, movie_id)
     if not languages:
         return False
 
@@ -235,7 +243,7 @@ def print_movie_languages(connection, movie_id):
     return True
 
 
-def print_theaters(connection):
+def fetch_theaters(connection):
     with connection.cursor() as cursor:
         cursor.execute(
             """
@@ -246,7 +254,11 @@ def print_theaters(connection):
         )
         theaters = cursor.fetchall()
     connection.rollback()
+    return theaters
 
+
+def print_theaters(connection):
+    theaters = fetch_theaters(connection)
     print("\nTheaters")
     for theater_id, capacity, supports_3d, enhanced_sound in theaters:
         has_3d = "Yes" if supports_3d else "No"

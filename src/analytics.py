@@ -12,14 +12,18 @@ ORDER BY revenue DESC, m.title, m.movie_id
 """
 
 
-def view_movie_revenue(connection):
-    """Show total ticket sales and recorded revenue for every catalog movie."""
+def fetch_movie_revenue(connection):
     with connection.cursor() as cursor:
         cursor.execute(MOVIE_REVENUE_SQL)
         movies = cursor.fetchall()
 
     connection.rollback()
+    return movies
 
+
+def view_movie_revenue(connection):
+    """Show total ticket sales and recorded revenue for every catalog movie."""
+    movies = fetch_movie_revenue(connection)
     if not movies:
         print("No movies found.")
         return

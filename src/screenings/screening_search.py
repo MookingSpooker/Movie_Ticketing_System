@@ -16,7 +16,7 @@ SCREENING_SELECT = """
 SELECT s.screening_id, m.title, m.release_date, s.starts_at,
         t.theater_id, l.name AS screening_language, 
         t.capacity - s.tickets_sold AS available_seats,
-        t.supports_3d, t.enhanced_sound
+        t.supports_3d, t.enhanced_sound, s.movie_id
 FROM screenings AS s
 JOIN movies AS m ON m.movie_id = s.movie_id
 JOIN theaters AS t ON t.theater_id = s.theater_id

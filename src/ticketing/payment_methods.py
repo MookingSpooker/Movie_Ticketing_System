@@ -15,7 +15,8 @@ PAYMENT_TYPES = {"1": "credit_card", "2": "debit_card"}
 MAX_PAYMENT_METHOD_ID = 4_294_967_295 # Maximum value of a MySQL INT UNSIGNED
 
 
-def list_payment_methods(connection, customer_id):
+def fetch_payment_methods(connection, customer_id):
+    """Share only masked numbers with either interface."""
     with connection.cursor() as cursor:
         cursor.execute(
             """
@@ -30,15 +31,22 @@ def list_payment_methods(connection, customer_id):
 
     connection.rollback()
 
-    if not methods:
-        print("You have no payment methods.")
-        return
-
+    result = []
     for method_id, payment_type, card_number, is_active in methods:
         masked_number = "****"
         if len(card_number) > 4:
             masked_number += f" {card_number[-4:]}"
+        result.append((method_id, payment_type, masked_number, bool(is_active)))
+    return result
 
+
+def list_payment_methods(connection, customer_id):
+    methods = fetch_payment_methods(connection, customer_id)
+    if not methods:
+        print("You have no payment methods.")
+        return
+
+    for method_id, payment_type, masked_number, is_active in methods:
         status = "Active" if is_active else "Inactive"
         label = payment_type.replace("_", " ").capitalize()
         print(f"#{method_id} | {label} | {masked_number} | {status}")
@@ -61,6 +69,12 @@ def add_payment_method(connection, customer_id):
         print("Enter a billing address with 1 to 255 characters.")
         return
 
+    save_payment_method(connection, customer_id, payment_type, card_number, billing_address)
+    print("Payment method added.")
+
+
+def save_payment_method(connection, customer_id, payment_type, card_number, billing_address):
+    """Save a validated fictional card for this customer."""
     with connection.cursor() as cursor:
         cursor.execute(
             """
@@ -72,7 +86,7 @@ def add_payment_method(connection, customer_id):
         )
 
         connection.commit()
-        print("Payment method added.")
+        return cursor.lastrowid
 
 
 def deactivate_payment_method(connection, customer_id):
@@ -85,6 +99,14 @@ def deactivate_payment_method(connection, customer_id):
         print("Enter a valid payment method ID.")
         return
 
+    if disable_payment_method(connection, customer_id, method_id):
+        print("Payment method deactivated.")
+    else:
+        print("No active payment method matched that ID.")
+
+
+def disable_payment_method(connection, customer_id, method_id):
+    """Only an active method belonging to this customer can be changed."""
     with connection.cursor() as cursor:
         cursor.execute(
             """
@@ -100,11 +122,10 @@ def deactivate_payment_method(connection, customer_id):
 
     if changed == 0:
         connection.rollback()
-        print("No active payment method matched that ID.")
-        return
+        return False
 
     connection.commit()
-    print("Payment method deactivated.")
+    return True
 
 
 def manage_payment_methods(connection, customer_id):

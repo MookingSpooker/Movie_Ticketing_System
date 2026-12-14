@@ -12,13 +12,17 @@ PURCHASE_HISTORY_SQL = """
 """
 
 
-def view_previous_purchases(connection, customer_id):
+def fetch_purchases(connection, customer_id):
     with connection.cursor(dictionary=True) as cursor:
         cursor.execute(PURCHASE_HISTORY_SQL, (customer_id,))
         purchases = cursor.fetchall()
 
     connection.rollback()
+    return purchases
 
+
+def view_previous_purchases(connection, customer_id):
+    purchases = fetch_purchases(connection, customer_id)
     if not purchases:
         print("You have no previous purchases.")
         return

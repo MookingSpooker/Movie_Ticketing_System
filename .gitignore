@@ -29,3 +29,8 @@ __pycache__/
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Optional local web app
+/.venv-web/
+/dashboard/node_modules/
+/dashboard/dist/

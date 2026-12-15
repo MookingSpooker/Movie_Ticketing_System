@@ -32,6 +32,8 @@ def verify(config):
             cursor.execute("SELECT COUNT(*) FROM screenings")
             if cursor.fetchone() != (15,):
                 raise ValueError("Load schema.sql and data.sql in an empty test database first.")
+            cursor.execute("SELECT movie_id, description FROM movies")
+            descriptions = dict(cursor.fetchall())
     os.environ["CINEMA_CONFIG"] = str(config)
 
     with (
@@ -56,9 +58,21 @@ def verify(config):
         for report in ("options", "schedule", "revenue", "occupancy"):
             check(buyer.get("/admin/" + report), 403)
 
+        catalog = check(buyer.get("/screenings"))
+        screenings = catalog["screenings"]
+        assert len(screenings) == 15
+        assert len({row["screening_id"] for row in screenings}) == 15
+        assert all(row["description"] == descriptions[row["movie_id"]] for row in screenings)
+        assert all(row["genres"] for row in screenings)
+        drama = check(buyer.get("/screenings", params={"genre": "Drama"}))
+        assert drama["genres"] == catalog["genres"] == ["Action", "Comedy", "Drama", "Horror", "Science Fiction"]
+        [film] = drama["screenings"]
+        assert film["movie_id"] == 4 and film["genres"] == ["Comedy", "Drama"]
         filters = dict(title="Revengers", genre="Action", language="English", date="2027-01-11", time="12:00")
         result = check(buyer.get("/screenings", params=filters))["screenings"]
         assert len(result) == 1 and result[0]["screening_id"] == 8
+        assert result[0]["description"] == descriptions[2]
+        assert result[0]["genres"] == ["Action"]
         assert result[0]["available_seats"] == 35 and result[0]["unit_price"] == "18.40"
         assert check(buyer.get("/screenings", params={"title": "%"}))["screenings"] == []
         check(buyer.get("/screenings?date=2027-02-29"), 422)

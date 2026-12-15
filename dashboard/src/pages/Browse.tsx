@@ -45,6 +45,10 @@ export function Browse() {
           <div className="show-info">
             <div className="show-time">{day(s.starts_at)} · {clock(s.starts_at)}</div>
             <h2>{s.title}</h2>
+            {s.genres?.length > 0 && <ul className="movie-genres" aria-label="Genres">
+              {s.genres.map(genre => <li key={genre} data-genre={genre}>{genre}</li>)}
+            </ul>}
+            {s.description && <p className="movie-description">{s.description}</p>}
             <p>Theater {s.theater_id} · {s.screening_language}</p>
             <p className="equipment">{s.supports_3d ? '3D' : '2D'} · {s.enhanced_sound ? 'Enhanced sound' : 'Standard sound'}</p>
             <div className="buy">

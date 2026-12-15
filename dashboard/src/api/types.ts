@@ -4,6 +4,8 @@ export type Screening = {
   screening_id: number
   movie_id: number
   title: string
+  description: string
+  genres: string[]
   starts_at: string
   theater_id: number
   screening_language: string

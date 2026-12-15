@@ -13,7 +13,7 @@ from ticketing.pricing import ticket_price
 
 
 SCREENING_SELECT = """
-SELECT s.screening_id, m.title, m.release_date, s.starts_at,
+SELECT s.screening_id, m.title, m.description, m.release_date, s.starts_at,
         t.theater_id, l.name AS screening_language, 
         t.capacity - s.tickets_sold AS available_seats,
         t.supports_3d, t.enhanced_sound, s.movie_id

@@ -117,7 +117,32 @@ nav .active { color: var(--red); border-color: var(--red) }
 .show-info { padding: 23px; display: flex; flex-direction: column; align-items: start; min-width: 0 }
 .show-time { color: var(--red); font-size: .9rem; font-weight: 680 }
 .show h2 { margin: 8px 0 10px; overflow-wrap: anywhere }
+.movie-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.movie-genres li {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: .79rem;
+  font-weight: 630;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  color: #4a4b51;
+  background: #f0efeb;
+}
+.movie-genres [data-genre="Comedy"] { color: #80500c; background: #fff0c9 }
+.movie-genres [data-genre="Drama"] { color: #155e54; background: #def2eb }
+.movie-genres [data-genre="Science Fiction"] { color: #284f88; background: #e4effe }
+.movie-genres [data-genre="Action"] { color: #a42e1e; background: #ffe6dd }
+.movie-genres [data-genre="Horror"] { color: #654282; background: #f1e7fa }
 .show p { font-size: .96rem }
+.movie-description { color: #41434a; margin-bottom: 14px; overflow-wrap: anywhere }
 .equipment { margin-bottom: 22px }
 .buy { margin-top: auto; justify-content: space-between; width: 100%; padding-top: 14px; border-top: 1px solid #ecebe6 }
 .buy strong { font-size: 1.24rem; letter-spacing: -.03em }

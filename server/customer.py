@@ -19,6 +19,26 @@ from .session import Input, connection, customer
 router = APIRouter(dependencies=[Depends(customer)])
 
 
+def screening_genres(db, rows):
+    """Keep the full filter list and all genres for each matching movie."""
+    by_movie = {row["movie_id"]: [] for row in rows}
+    genres = []
+    with db.cursor() as cursor:
+        # A separate lookup keeps one row per screening even for multi-genre films.
+        cursor.execute("""
+            SELECT g.name, mg.movie_id
+            FROM genres AS g
+            LEFT JOIN movie_genres AS mg ON mg.genre_id = g.genre_id
+            ORDER BY g.name, mg.movie_id
+        """)
+        for name, movie_id in cursor.fetchall():
+            if not genres or genres[-1] != name:
+                genres.append(name)
+            if movie_id in by_movie:
+                by_movie[movie_id].append(name)
+    return genres, by_movie
+
+
 @router.get("/screenings")
 def screenings(
     title: str = Query("", max_length=255),
@@ -36,8 +56,10 @@ def screenings(
         db, title=title.strip(), genre=genre.strip(), language=language.strip(),
         screening_date=day, screening_time=start,
     )
+    genres, by_movie = screening_genres(db, rows)
     now = cinema_now()
     for row in rows:
+        row["genres"] = by_movie[row["movie_id"]]
         row["unit_price"] = str(ticket_price(
             row["supports_3d"], row["enhanced_sound"], row.pop("release_date"), row["starts_at"]
         ))
@@ -46,8 +68,6 @@ def screenings(
         row["enhanced_sound"] = bool(row["enhanced_sound"])
 
     with db.cursor() as cursor:
-        cursor.execute("SELECT name FROM genres ORDER BY name")
-        genres = [name for name, in cursor.fetchall()]
         cursor.execute("SELECT name FROM languages ORDER BY name")
         languages = [name for name, in cursor.fetchall()]
     return {"screenings": rows, "genres": genres, "languages": languages}
